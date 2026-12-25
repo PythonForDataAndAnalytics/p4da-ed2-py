@@ -5,6 +5,7 @@
   "inputs": [
     {
       "mode": "any",
+      "value": "Ana",
       "hint": "your name"
     }
   ],
@@ -42,7 +43,7 @@
       "provenance": {
         "generator": "authored",
         "by": "Claude (draft)",
-        "updated": "2026-12-24: chapter 2 banks (edition 2)"
+        "updated": "2026-12-25: stand-in value for the any input (C1)"
       }
     }
   ]
