@@ -1,0 +1,37 @@
+{
+  "schema": "cim3-questions/1",
+  "program": "ch03/p4da-program-3-5.py",
+  "title": "Zero or not zero",
+  "inputs": [
+    {
+      "mode": "required",
+      "value": "7"
+    }
+  ],
+  "questions": [
+    {
+      "id": "skip-to-else",
+      "type": "click_statement",
+      "after": {
+        "line": 2
+      },
+      "prompt": "You entered 7. This condition was False. Click the statement that runs next.",
+      "answer": {
+        "from_run": "next_statement"
+      },
+      "feedback": {
+        "correct": "Right: the `if` block (line 3) is skipped, and the `else` block runs: line 5.",
+        "default": "When the condition is False, Python skips the `if` block and runs the `else` block -- the `print()` on line 5."
+      },
+      "source": {
+        "section": "3.2",
+        "misconception": "Two-way Choice"
+      },
+      "provenance": {
+        "generator": "authored",
+        "by": "Claude (draft)",
+        "updated": "2026-12-25: chapter 3 banks (edition 2)"
+      }
+    }
+  ]
+}

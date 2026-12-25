@@ -1,0 +1,90 @@
+{
+  "schema": "cim3-questions/1",
+  "program": "ch03/p4da-program-3-3.py",
+  "title": "Is the number zero?",
+  "inputs": [
+    {
+      "mode": "required",
+      "value": "0"
+    }
+  ],
+  "questions": [
+    {
+      "id": "fix-equals",
+      "kind": "modify-fix",
+      "guidance": "explicit",
+      "prompt": "This program won't run. Fix it so it reports when the number entered is zero.",
+      "start": {
+        "replace": [
+          {
+            "line": 2,
+            "text": "==",
+            "with": "="
+          }
+        ]
+      },
+      "controls": [
+        {
+          "id": "compare",
+          "control": "fill",
+          "anchor": {
+            "line": 2,
+            "text": "="
+          },
+          "answers": [
+            "=="
+          ]
+        }
+      ],
+      "tries": 2,
+      "feedback": {
+        "correct": "Right: `==` asks \"is it equal?\" -- a condition. A single `=` assigns a value, which can't go in an `if`.",
+        "default": "A condition compares: `userNumber == 0` asks whether `userNumber` equals 0. One `=` is assignment (it stores a value), and Python won't accept it as a condition."
+      },
+      "check": {
+        "key": true
+      },
+      "source": {
+        "section": "3.1",
+        "misconception": "= (assignment) vs == (comparison)"
+      },
+      "provenance": {
+        "generator": "authored",
+        "by": "Claude (draft)",
+        "updated": "2026-12-25: chapter 3 banks (edition 2)"
+      }
+    },
+    {
+      "id": "zero-true",
+      "type": "choose",
+      "before": {
+        "line": 2
+      },
+      "prompt": "You entered 0. Will this condition be True?",
+      "options": [
+        {
+          "text": "Yes"
+        },
+        {
+          "text": "No",
+          "feedback": "`userNumber` is 0.0 (`float()` turned \"0\" into a number), and `0.0 == 0` is True -- Python compares the values."
+        }
+      ],
+      "answer": {
+        "fixed": 0
+      },
+      "feedback": {
+        "correct": "Right: `0.0 == 0` is True, so the `print()` inside the `if` runs."
+      },
+      "source": {
+        "section": "3.1",
+        "misconception": "Logical Expression"
+      },
+      "provenance": {
+        "generator": "authored",
+        "by": "Claude (draft)",
+        "updated": "2026-12-25: chapter 3 banks (edition 2)"
+      }
+    }
+  ]
+}

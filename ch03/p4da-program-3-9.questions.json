@@ -1,0 +1,101 @@
+{
+  "schema": "cim3-questions/1",
+  "program": "ch03/p4da-program-3-9.py",
+  "title": "New or existing customer (nested if)",
+  "inputs": [
+    {
+      "mode": "required",
+      "value": "e"
+    },
+    {
+      "mode": "required",
+      "value": "500"
+    }
+  ],
+  "questions": [
+    {
+      "id": "uppercase-e",
+      "type": "choose",
+      "before": {
+        "line": 10
+      },
+      "prompt": "You entered e. If you had typed E (capital) instead, what rate would this customer get?",
+      "options": [
+        {
+          "text": "3.5"
+        },
+        {
+          "text": "3.0",
+          "feedback": "That's an existing customer's rate for 500. But `'E' == 'e'` is False -- string comparison is exact, so the outer `else` runs."
+        },
+        {
+          "text": "3.25",
+          "feedback": "3.25 is for existing customers investing 1000 or more. And `'E' == 'e'` is False, so this customer isn't treated as existing at all."
+        }
+      ],
+      "answer": {
+        "fixed": 0
+      },
+      "feedback": {
+        "correct": "Right: `'E' == 'e'` is False -- uppercase and lowercase are different characters -- so the outer `else` gives the new-customer rate, 3.5."
+      },
+      "source": {
+        "section": "3.4",
+        "misconception": "String comparison is exact (case matters)"
+      },
+      "provenance": {
+        "generator": "authored",
+        "by": "Claude (draft)",
+        "updated": "2026-12-25: chapter 3 banks (edition 2)"
+      }
+    },
+    {
+      "id": "inner-next",
+      "type": "click_statement",
+      "after": {
+        "line": 12
+      },
+      "prompt": "This condition was False. Click the statement that runs next.",
+      "answer": {
+        "from_run": "next_statement"
+      },
+      "feedback": {
+        "correct": "Right: 500 isn't 1000 or more, so the inner `else` block runs: line 15.",
+        "default": "This is the inner decision. Its condition is False, so its `else` block runs -- the statement on line 15."
+      },
+      "source": {
+        "section": "3.3",
+        "misconception": "Nested decisions: indentation shows structure"
+      },
+      "provenance": {
+        "generator": "authored",
+        "by": "Claude (draft)",
+        "updated": "2026-12-25: chapter 3 banks (edition 2)"
+      }
+    },
+    {
+      "id": "skip-outer-else",
+      "type": "click_statement",
+      "after": {
+        "line": 15
+      },
+      "prompt": "Click the statement that runs next.",
+      "answer": {
+        "from_run": "next_statement"
+      },
+      "feedback": {
+        "correct": "Right: the outer `if` block is done, so its `else` block (line 17) is skipped -- the program goes on at line 20.",
+        "default": "The inner decision was inside the outer `if` block. With that block done, the outer `else` is skipped: the next statement is on line 20."
+      },
+      "source": {
+        "section": "3.3",
+        "misconception": "Nested decisions: indentation shows structure"
+      },
+      "provenance": {
+        "generator": "authored",
+        "by": "Claude (draft)",
+        "updated": "2026-12-25: chapter 3 banks (edition 2)"
+      }
+    }
+  ]
+}

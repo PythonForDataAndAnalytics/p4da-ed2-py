@@ -1,7 +1,7 @@
 {
   "schema": "cim3-questions/1",
   "program": "ch03/p4da-program-3-7.py",
-  "title": "3-7 indent (test)",
+  "title": "Positive, negative or zero",
   "inputs": [
     {
       "mode": "required",
@@ -23,7 +23,23 @@
           7
         ]
       },
-      "tries": 2
+      "tries": 2,
+      "feedback": {
+        "correct": "Right: each `print()` is indented under its `if`, `elif` or `else` -- the indentation shows which block a statement belongs to.",
+        "default": "A block's statements are indented under the line that ends with a colon: each `print()` goes one level in, under its `if`, `elif` or `else`. The `if`, `elif` and `else` lines themselves stay at the left."
+      },
+      "check": {
+        "key": true
+      },
+      "source": {
+        "section": "3.2",
+        "misconception": "Indentation defines a block"
+      },
+      "provenance": {
+        "generator": "authored",
+        "by": "Claude (draft)",
+        "updated": "2026-12-25: chapter 3 banks (edition 2)"
+      }
     },
     {
       "id": "elif-next",
@@ -34,6 +50,19 @@
       "prompt": "You entered 0. This condition was False. Click the statement that runs next.",
       "answer": {
         "from_run": "next_statement"
+      },
+      "feedback": {
+        "correct": "Right: the `if` block (line 3) is skipped, and Python checks the `elif` condition next: line 4.",
+        "default": "When the `if` condition is False, Python skips its block and checks the next condition -- the `elif` on line 4."
+      },
+      "source": {
+        "section": "3.2",
+        "misconception": "Multi-way Choice"
+      },
+      "provenance": {
+        "generator": "authored",
+        "by": "Claude (draft)",
+        "updated": "2026-12-25: chapter 3 banks (edition 2)"
       }
     },
     {
@@ -45,6 +74,19 @@
       "prompt": "This condition was False too. Click the statement that runs next.",
       "answer": {
         "from_run": "next_statement"
+      },
+      "feedback": {
+        "correct": "Right: with both conditions False, the `else` block runs -- its first statement is line 7.",
+        "default": "Both conditions were False, so the `else` block runs. `else:` itself isn't a step -- the next statement is the `print()` on line 7."
+      },
+      "source": {
+        "section": "3.2",
+        "misconception": "Multi-way Choice"
+      },
+      "provenance": {
+        "generator": "authored",
+        "by": "Claude (draft)",
+        "updated": "2026-12-25: chapter 3 banks (edition 2)"
       }
     }
   ]
