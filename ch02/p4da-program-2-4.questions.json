@@ -1,0 +1,49 @@
+{
+  "schema": "cim3-questions/1",
+  "program": "ch02/p4da-program-2-4.py",
+  "title": "Input a name",
+  "inputs": [
+    {
+      "mode": "any",
+      "hint": "your name"
+    }
+  ],
+  "questions": [
+    {
+      "id": "name-type",
+      "type": "choose",
+      "before": {
+        "line": 1
+      },
+      "prompt": "What type of value will `name` hold after this statement?",
+      "options": [
+        {
+          "text": "str"
+        },
+        {
+          "text": "name",
+          "feedback": "`name` is the variable. The question is what type of value it holds."
+        },
+        {
+          "text": "int",
+          "feedback": "`input()` always returns text, whatever is typed."
+        }
+      ],
+      "answer": {
+        "fixed": 0
+      },
+      "feedback": {
+        "correct": "Right: `input()` always returns text, a `str`, whatever the user types."
+      },
+      "source": {
+        "section": "2.4",
+        "misconception": "The String-by-Default Constraint"
+      },
+      "provenance": {
+        "generator": "authored",
+        "by": "Claude (draft)",
+        "updated": "2026-12-24: chapter 2 banks (edition 2)"
+      }
+    }
+  ]
+}

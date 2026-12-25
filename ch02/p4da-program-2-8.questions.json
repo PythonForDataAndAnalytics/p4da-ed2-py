@@ -1,0 +1,57 @@
+{
+  "schema": "cim3-questions/1",
+  "program": "ch02/p4da-program-2-8.py",
+  "title": "Economic order quantity",
+  "inputs": [
+    {
+      "mode": "required",
+      "value": "1000"
+    },
+    {
+      "mode": "required",
+      "value": "50"
+    },
+    {
+      "mode": "required",
+      "value": "4"
+    }
+  ],
+  "questions": [
+    {
+      "id": "rounded",
+      "type": "choose",
+      "before": {
+        "line": 12
+      },
+      "prompt": "`eoq` is 158.11388300841898. What will this statement print?",
+      "options": [
+        {
+          "text": "Economic Order Quantity: 158"
+        },
+        {
+          "text": "Economic Order Quantity: 158.11388300841898",
+          "feedback": "`round(eoq)` rounds before printing."
+        },
+        {
+          "text": "Economic Order Quantity: 158.0",
+          "feedback": "With no second argument, `round()` returns a whole number (an `int`): 158, not 158.0."
+        }
+      ],
+      "answer": {
+        "from_run": "console_line"
+      },
+      "feedback": {
+        "correct": "Right: `round()` with one argument gives an `int`, so it prints 158."
+      },
+      "source": {
+        "section": "2.6",
+        "misconception": "round(x) returns an int"
+      },
+      "provenance": {
+        "generator": "authored",
+        "by": "Claude (draft)",
+        "updated": "2026-12-24: chapter 2 banks (edition 2)"
+      }
+    }
+  ]
+}

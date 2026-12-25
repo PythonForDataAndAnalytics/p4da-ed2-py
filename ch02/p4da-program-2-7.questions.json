@@ -1,0 +1,116 @@
+{
+  "schema": "cim3-questions/1",
+  "program": "ch02/p4da-program-2-7.py",
+  "title": "Sales change (reorder with the comments pinned, then change)",
+  "inputs": [
+    {
+      "mode": "required",
+      "value": "120000"
+    },
+    {
+      "mode": "required",
+      "value": "125000"
+    }
+  ],
+  "questions": [
+    {
+      "id": "reorder-ipo",
+      "kind": "modify-fix",
+      "prompt": "The comments are in place. Put each statement under the right comment, in the right order, so the program gives the sample session.",
+      "start": {
+        "order": [
+          3,
+          12,
+          8,
+          6,
+          7,
+          13,
+          4,
+          10,
+          11,
+          9,
+          5
+        ],
+        "fixed": [
+          3,
+          7,
+          11
+        ]
+      },
+      "tries": 2,
+      "sample": true,
+      "feedback": {
+        "correct": "Right: inputs first, then the calculations, then the display -- input, processing, output -- each statement under its comment.",
+        "default": "Each statement goes under its comment: the two inputs (`salesHistory` first, as the prompts show), then the calculations (`salesChange` before `salesChangePct`, which uses it), then the two `print()` calls."
+      },
+      "check": {
+        "key": true,
+        "run": "output"
+      }
+    },
+    {
+      "id": "pct-value",
+      "type": "choose",
+      "before": {
+        "line": 9
+      },
+      "prompt": "The change is 5000.0 on 120000.0. What will `salesChangePct` be after this statement?",
+      "options": [
+        {
+          "text": "4.166666666666666"
+        },
+        {
+          "text": "4.17",
+          "feedback": "Python doesn't round for you: it keeps every digit it has. Rounding happens later, in the `print()`."
+        },
+        {
+          "text": "0.041666666666666664",
+          "feedback": "That's `salesChange / salesHistory`. The `* 100` turns it into a percent."
+        }
+      ],
+      "answer": {
+        "from_run": "value_of",
+        "name": "salesChangePct"
+      },
+      "feedback": {
+        "correct": "Right: `5000.0 / 120000.0 * 100` keeps all its digits. The `print()` below rounds it for display."
+      },
+      "source": {
+        "section": "2.6",
+        "misconception": "Managing Precision Noise"
+      },
+      "provenance": {
+        "generator": "authored",
+        "by": "Claude (draft)",
+        "updated": "2026-12-24: chapter 2 banks (edition 2)"
+      }
+    },
+    {
+      "id": "pct-two-places",
+      "kind": "modify-change",
+      "guidance": "explicit",
+      "prompt": "Change the program so the percent change shows two decimal places.",
+      "controls": [
+        {
+          "id": "places",
+          "control": "fill",
+          "anchor": {
+            "line": 13,
+            "text": "round(salesChangePct, 1)"
+          },
+          "answers": [
+            "round(salesChangePct, 2)"
+          ]
+        }
+      ],
+      "feedback": {
+        "correct": "Right: `round()`'s second argument is the number of decimal places -- 4.17.",
+        "default": "`round(x, 2)` keeps two decimal places."
+      },
+      "check": {
+        "key": true,
+        "run": "output"
+      }
+    }
+  ]
+}

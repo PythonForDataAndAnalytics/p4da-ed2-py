@@ -1,0 +1,145 @@
+{
+  "schema": "cim3-questions/1",
+  "program": "ch02/p4da-program-2-5a.py",
+  "title": "Total of two numbers, without float()",
+  "inputs": [
+    {
+      "mode": "required",
+      "value": "12"
+    },
+    {
+      "mode": "required",
+      "value": "30"
+    }
+  ],
+  "questions": [
+    {
+      "id": "value1-type",
+      "type": "choose",
+      "before": {
+        "line": 4
+      },
+      "prompt": "You entered 12. What type of value will `value1` hold after this statement?",
+      "options": [
+        {
+          "text": "str"
+        },
+        {
+          "text": "float",
+          "feedback": "There's no `float()` here. `input()` alone always returns text: a `str`."
+        },
+        {
+          "text": "int",
+          "feedback": "12 looks like a whole number, but `input()` returns the text `'12'`, a `str`."
+        }
+      ],
+      "answer": {
+        "fixed": 0
+      },
+      "feedback": {
+        "correct": "Right: `input()` always returns text, so `value1` is the string `'12'`."
+      },
+      "source": {
+        "section": "2.4",
+        "misconception": "The String-by-Default Constraint"
+      },
+      "provenance": {
+        "generator": "authored",
+        "by": "Claude (draft)",
+        "updated": "2026-12-24: chapter 2 banks (edition 2)"
+      }
+    },
+    {
+      "id": "joined-total",
+      "type": "choose",
+      "before": {
+        "line": 8
+      },
+      "prompt": "You entered 12 and 30. What will `total` be after this statement?",
+      "options": [
+        {
+          "text": "'1230'"
+        },
+        {
+          "text": "42.0",
+          "feedback": "That needs numbers. Here `value1` and `value2` are both text: `'12'` and `'30'`."
+        },
+        {
+          "text": "42",
+          "feedback": "That needs numbers. Here `value1` and `value2` are both text: `'12'` and `'30'`."
+        },
+        {
+          "text": "An error",
+          "feedback": "`+` works on two strings: it joins them, one after the other."
+        }
+      ],
+      "answer": {
+        "from_run": "value_of",
+        "name": "total"
+      },
+      "feedback": {
+        "correct": "Right: both values are strings, so `+` joins them: `'12' + '30'` is `'1230'`."
+      },
+      "source": {
+        "section": "2.4",
+        "misconception": "The String-by-Default Constraint"
+      },
+      "provenance": {
+        "generator": "authored",
+        "by": "Claude (draft)",
+        "updated": "2026-12-24: chapter 2 banks (edition 2)"
+      }
+    },
+    {
+      "id": "add-float",
+      "kind": "modify-fix",
+      "guidance": "explicit",
+      "prompt": "Fix the program so it adds the two numbers: 12 and 30 should give 42.0.",
+      "controls": [
+        {
+          "id": "first",
+          "control": "dropdown",
+          "anchor": {
+            "line": 4,
+            "text": "input(\"Enter a number: \")"
+          },
+          "options": [
+            "float(input(\"Enter a number: \"))",
+            "int(input(\"Enter a number: \"))",
+            "str(input(\"Enter a number: \"))"
+          ],
+          "answer": 0
+        },
+        {
+          "id": "second",
+          "control": "dropdown",
+          "anchor": {
+            "line": 5,
+            "text": "input(\"Enter another number: \")"
+          },
+          "options": [
+            "float(input(\"Enter another number: \"))",
+            "int(input(\"Enter another number: \"))",
+            "str(input(\"Enter another number: \"))"
+          ],
+          "answer": 0
+        }
+      ],
+      "tries": 2,
+      "sample": true,
+      "feedback": {
+        "correct": "Right: `float()` turns each text into a number, so `+` adds: `12.0 + 30.0` is 42.0.",
+        "default": "`input()` always returns text. Convert each value with `float()`, so `+` adds instead of joining. (`int()` would work for 12 and 30, but not for 12.5.)"
+      },
+      "check": {
+        "key": true,
+        "run": "output"
+      },
+      "provenance": {
+        "generator": "authored",
+        "by": "Claude (draft)",
+        "updated": "2026-12-24: chapter 2 banks (edition 2)"
+      }
+    }
+  ]
+}
