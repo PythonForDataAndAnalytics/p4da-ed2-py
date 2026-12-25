@@ -1,0 +1,51 @@
+{
+  "schema": "cim3-questions/1",
+  "program": "ch03/p4da-program-3-7.py",
+  "title": "3-7 indent (test)",
+  "inputs": [
+    {
+      "mode": "required",
+      "value": "0"
+    }
+  ],
+  "questions": [
+    {
+      "id": "indent-blocks",
+      "kind": "modify-fix",
+      "prompt": "This program's indentation is gone. Fix it so the program runs.",
+      "start": {
+        "flatten": [
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ]
+      },
+      "tries": 2
+    },
+    {
+      "id": "elif-next",
+      "type": "click_statement",
+      "after": {
+        "line": 2
+      },
+      "prompt": "You entered 0. This condition was False. Click the statement that runs next.",
+      "answer": {
+        "from_run": "next_statement"
+      }
+    },
+    {
+      "id": "else-body-next",
+      "type": "click_statement",
+      "after": {
+        "line": 4
+      },
+      "prompt": "This condition was False too. Click the statement that runs next.",
+      "answer": {
+        "from_run": "next_statement"
+      }
+    }
+  ]
+}
