@@ -52,6 +52,47 @@
         "by": "Claude (draft)",
         "updated": "2026-12-24: chapter 2 banks (edition 2)"
       }
+    },
+    {
+      "id": "zero-holding",
+      "type": "choose",
+      "after": {
+        "line": 12
+      },
+      "prompt": "Suppose the holding cost entered were 0. What would happen?",
+      "options": [
+        {
+          "text": "An error: division by zero"
+        },
+        {
+          "text": "Economic Order Quantity: 0",
+          "feedback": "Dividing by 0 doesn't give 0. Python can't divide by zero at all, so it stops with an error."
+        },
+        {
+          "text": "Economic Order Quantity: inf",
+          "feedback": "Python doesn't give infinity here: dividing a float by 0 stops the program with an error."
+        },
+        {
+          "text": "A very large number",
+          "feedback": "Python can't divide by zero, so there's no number at all: the program stops with an error."
+        }
+      ],
+      "answer": {
+        "fixed": 0
+      },
+      "feedback": {
+        "correct": "Right: line 9 divides by `holdingCost`, and Python stops with `ZeroDivisionError: float division by zero` (a spreadsheet would show #DIV/0!). Try it: turn Questions off, run the program with a holding cost of 0, and click the ⓘ after the error.",
+        "default": "Line 9 divides by `holdingCost`, and Python can't divide by zero: it stops with `ZeroDivisionError` (a spreadsheet would show #DIV/0!). Try it: turn Questions off, run the program with a holding cost of 0, and click the ⓘ after the error."
+      },
+      "source": {
+        "section": "2.5",
+        "misconception": "Division by zero stops the program"
+      },
+      "provenance": {
+        "generator": "authored",
+        "by": "Claude (draft)",
+        "updated": "2026-12-24: Dan's chapter 2 review"
+      }
     }
   ]
 }

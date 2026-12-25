@@ -5,11 +5,11 @@
   "inputs": [
     {
       "mode": "required",
-      "value": "120000"
+      "value": "3000"
     },
     {
       "mode": "required",
-      "value": "125000"
+      "value": "4000"
     }
   ],
   "questions": [
@@ -54,17 +54,17 @@
       "before": {
         "line": 9
       },
-      "prompt": "The change is 5000.0 on 120000.0. What will `salesChangePct` be after this statement?",
+      "prompt": "The change is 1000.0 on 3000.0. What will `salesChangePct` be after this statement?",
       "options": [
         {
-          "text": "4.166666666666666"
+          "text": "33.33333333333333"
         },
         {
-          "text": "4.17",
+          "text": "33.33",
           "feedback": "Python doesn't round for you: it keeps every digit it has. Rounding happens later, in the `print()`."
         },
         {
-          "text": "0.041666666666666664",
+          "text": "0.3333333333333333",
           "feedback": "That's `salesChange / salesHistory`. The `* 100` turns it into a percent."
         }
       ],
@@ -73,7 +73,7 @@
         "name": "salesChangePct"
       },
       "feedback": {
-        "correct": "Right: `5000.0 / 120000.0 * 100` keeps all its digits. The `print()` below rounds it for display."
+        "correct": "Right: `1000.0 / 3000.0 * 100` keeps all its digits. The `print()` below rounds it for display: 33.3."
       },
       "source": {
         "section": "2.6",
@@ -82,7 +82,7 @@
       "provenance": {
         "generator": "authored",
         "by": "Claude (draft)",
-        "updated": "2026-12-24: chapter 2 banks (edition 2)"
+        "updated": "2026-12-24: Dan's chapter 2 review"
       }
     },
     {
@@ -104,7 +104,7 @@
         }
       ],
       "feedback": {
-        "correct": "Right: `round()`'s second argument is the number of decimal places -- 4.17.",
+        "correct": "Right: `round()`'s second argument is the number of decimal places -- 33.33.",
         "default": "`round(x, 2)` keeps two decimal places."
       },
       "check": {
