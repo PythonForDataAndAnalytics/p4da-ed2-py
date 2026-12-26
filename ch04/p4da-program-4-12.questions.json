@@ -40,29 +40,28 @@
    }
   },
   {
-   "id": "i-third",
+   "id": "third-print",
    "type": "choose",
    "before": {
     "line": 10
    },
    "occurrence": 3,
-   "prompt": "Third pass: what is `i`?",
+   "prompt": "Third pass: what will this statement print?",
    "options": [
     {
-     "text": "1"
+     "text": "1 1 1"
     },
     {
-     "text": "3",
-     "feedback": "That's what the table should show -- but nothing in the body changes `i`."
+     "text": "3 9 27",
+     "feedback": "That's what the table should show on the third pass, but nothing in the body changes `i`, so it's still 1."
     },
     {
-     "text": "2",
-     "feedback": "Nothing in the body changes `i`: it's still 1."
+     "text": "2 4 8",
+     "feedback": "Nothing in the body changes `i`: it's still 1 on every pass."
     }
    ],
    "answer": {
-    "from_run": "value_of",
-    "name": "i"
+    "from_run": "console_line"
    },
    "feedback": {
     "correct": "Right: `i` is still 1 -- nothing changes it, so every row is 1 1 1."
@@ -74,7 +73,7 @@
    "provenance": {
     "generator": "authored",
     "by": "Claude (draft)",
-    "updated": "2026-12-25: chapter 4 banks (edition 2)"
+    "updated": "2026-12-26: asks what prints (Names shows i's current value, so asking for it gave the answer away)"
    }
   },
   {
