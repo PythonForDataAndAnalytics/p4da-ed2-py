@@ -1,116 +1,159 @@
 {
-  "schema": "cim3-questions/1",
-  "program": "ch03/p4da-program-3-8.py",
-  "title": "Certificate of deposit (3 rates)",
-  "inputs": [
+ "schema": "cim3-questions/1",
+ "program": "ch03/p4da-program-3-8.py",
+ "title": "Certificate of deposit (3 rates)",
+ "inputs": [
+  {
+   "mode": "required",
+   "value": "1000"
+  }
+ ],
+ "questions": [
+  {
+   "id": "fix-order",
+   "kind": "modify-fix",
+   "guidance": "explicit",
+   "prompt": "This program gives an investment of 1000 the 3.5% rate, but 3.5% is only for 10000 or more, so 1000 should get 3.25%. Fix it.",
+   "start": {
+    "replace": [
+     {
+      "line": 7,
+      "text": "10000",
+      "with": "1000"
+     },
+     {
+      "line": 9,
+      "text": "1000",
+      "with": "10000"
+     }
+    ]
+   },
+   "controls": [
     {
-      "mode": "required",
-      "value": "1000"
-    }
-  ],
-  "questions": [
-    {
-      "id": "fix-order",
-      "kind": "modify-fix",
-      "guidance": "explicit",
-      "prompt": "This program gives an investment of 1000 the 3.5% rate, but 3.5% is only for 10000 or more, so 1000 should get 3.25%. Fix it.",
-      "start": {
-        "replace": [
-          {
-            "line": 7,
-            "text": "10000",
-            "with": "1000"
-          },
-          {
-            "line": 9,
-            "text": "1000",
-            "with": "10000"
-          }
-        ]
-      },
-      "controls": [
-        {
-          "id": "first-test",
-          "control": "dropdown",
-          "anchor": {
-            "line": 7,
-            "text": "1000"
-          },
-          "options": [
-            "1000",
-            "10000"
-          ],
-          "answer": 1
-        },
-        {
-          "id": "second-test",
-          "control": "dropdown",
-          "anchor": {
-            "line": 9,
-            "text": "10000"
-          },
-          "options": [
-            "1000",
-            "10000"
-          ],
-          "answer": 0
-        }
-      ],
-      "tries": 2,
-      "sample": true,
-      "feedback": {
-        "correct": "Right: test the biggest threshold first. Python runs the first block whose condition is True, so `invest >= 10000` must come before `invest >= 1000`.",
-        "default": "Python checks the conditions in order and runs only the first True one. With `invest >= 1000` first, every investment of 1000 or more gets 3.5% -- the `elif` for 10000 can never run. Test 10000 first, then 1000."
-      },
-      "check": {
-        "key": true
-      },
-      "source": {
-        "section": "3.2",
-        "misconception": "Order of elif tests: the first True condition wins"
-      },
-      "provenance": {
-        "generator": "authored",
-        "by": "Claude (draft)",
-        "updated": "2026-12-25: input 1000 (Dan) -- easier arithmetic, and a boundary case for >="
-      }
+     "id": "first-test",
+     "control": "dropdown",
+     "anchor": {
+      "line": 7,
+      "text": "1000"
+     },
+     "options": [
+      "1000",
+      "10000"
+     ],
+     "answer": 1
     },
     {
-      "id": "end-balance",
-      "type": "choose",
-      "before": {
-        "line": 15
-      },
-      "prompt": "`invest` is 1000.0 and `interestRate` is 3.25. What will `endBalance` be after this statement?",
-      "options": [
-        {
-          "text": "1032.5"
-        },
-        {
-          "text": "1035.0",
-          "feedback": "That's the 3.5% rate. 1000 is exactly the threshold: `invest >= 1000` includes it, so with the tests in the right order it gets 3.25%."
-        },
-        {
-          "text": "4250.0",
-          "feedback": "`interestRate/100` is 0.0325 -- the rate is a percent, so it's divided by 100 before adding 1."
-        }
-      ],
-      "answer": {
-        "from_run": "value_of",
-        "name": "endBalance"
-      },
-      "feedback": {
-        "correct": "Right: `1000.0 * (1 + 3.25/100)` is 1032.5. And 1000 is exactly the threshold -- `>=` includes it, so it gets 3.25%."
-      },
-      "source": {
-        "section": "3.2",
-        "misconception": "Multi-way Choice"
-      },
-      "provenance": {
-        "generator": "authored",
-        "by": "Claude (draft)",
-        "updated": "2026-12-25: input 1000 (Dan) -- easier arithmetic, and a boundary case for >="
-      }
+     "id": "second-test",
+     "control": "dropdown",
+     "anchor": {
+      "line": 9,
+      "text": "10000"
+     },
+     "options": [
+      "1000",
+      "10000"
+     ],
+     "answer": 0
     }
-  ]
+   ],
+   "tries": 2,
+   "sample": true,
+   "feedback": {
+    "correct": "Right: test the biggest threshold first. Python runs the first block whose condition is True, so `invest >= 10000` must come before `invest >= 1000`.",
+    "default": "Python checks the conditions in order and runs only the first True one. With `invest >= 1000` first, every investment of 1000 or more gets 3.5% -- the `elif` for 10000 can never run. Test 10000 first, then 1000."
+   },
+   "check": {
+    "key": true
+   },
+   "source": {
+    "section": "3.2",
+    "misconception": "Order of elif tests: the first True condition wins"
+   },
+   "provenance": {
+    "generator": "authored",
+    "by": "Claude (draft)",
+    "updated": "2026-12-25: input 1000 (Dan) -- easier arithmetic, and a boundary case for >="
+   }
+  },
+  {
+   "id": "end-balance",
+   "type": "choose",
+   "before": {
+    "line": 15
+   },
+   "prompt": "`invest` is 1000.0 and `interestRate` is 3.25. What will `endBalance` be after this statement?",
+   "options": [
+    {
+     "text": "1032.5"
+    },
+    {
+     "text": "1035.0",
+     "feedback": "That's the 3.5% rate. 1000 is exactly the threshold: `invest >= 1000` includes it, so with the tests in the right order it gets 3.25%."
+    },
+    {
+     "text": "4250.0",
+     "feedback": "`interestRate/100` is 0.0325 -- the rate is a percent, so it's divided by 100 before adding 1."
+    }
+   ],
+   "answer": {
+    "from_run": "value_of",
+    "name": "endBalance"
+   },
+   "feedback": {
+    "correct": "Right: `1000.0 * (1 + 3.25/100)` is 1032.5. And 1000 is exactly the threshold -- `>=` includes it, so it gets 3.25%."
+   },
+   "source": {
+    "section": "3.2",
+    "misconception": "Multi-way Choice"
+   },
+   "provenance": {
+    "generator": "authored",
+    "by": "Claude (draft)",
+    "updated": "2026-12-25: input 1000 (Dan) -- easier arithmetic, and a boundary case for >="
+   }
+  },
+  {
+   "id": "add-middle-rate",
+   "kind": "modify-change",
+   "guidance": "explicit",
+   "prompt": "Add a new rate. Rates: 10000 or more → 3.5%; 5000 or more → 3.4%; 1000 or more → 3.25%; less → 3.0%. Insert the lines for 5000 or more where they belong.",
+   "lines": {
+    "from": 7,
+    "to": 12,
+    "insert": true
+   },
+   "answer": {
+    "insert": [
+     {
+      "after": 8,
+      "text": "elif invest >= 5000:"
+     },
+     {
+      "after": 8,
+      "text": "    interestRate = 3.4"
+     }
+    ]
+   },
+   "check": {
+    "run": "output",
+    "inputs": [
+     "6000"
+    ]
+   },
+   "tries": 2,
+   "feedback": {
+    "correct": "Right: the new test goes between `invest >= 10000` and `invest >= 1000`. Python runs the first True condition, so 6000 reaches `invest >= 5000` before `invest >= 1000`.",
+    "default": "With 6000, `invest >= 1000` is True, so if it's tested before `invest >= 5000`, 6000 gets 3.25%. The new test must come after `invest >= 10000` and before `invest >= 1000`."
+   },
+   "source": {
+    "section": "3.5",
+    "misconception": "elif order: the first True condition wins"
+   },
+   "provenance": {
+    "generator": "authored",
+    "by": "Claude (draft)",
+    "updated": "2026-12-26: added (insert lines; check with 6000, build 942)"
+   }
+  }
+ ]
 }
