@@ -45,10 +45,6 @@
           10,
           11,
           12
-        ],
-        "fixed": [
-          3,
-          7
         ]
       },
       "tries": 2,
@@ -68,7 +64,7 @@
       "provenance": {
         "generator": "authored",
         "by": "Claude (draft)",
-        "updated": "2026-12-25: headings false -- the first input may go with the initialization (Dan)"
+        "updated": "2026-12-26: no pinned lines -- the comments start in their places (anchored) but can be moved (Dan)"
       }
     },
     {
