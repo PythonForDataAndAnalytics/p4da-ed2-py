@@ -9,21 +9,25 @@
    "before": {
     "line": 8
    },
-   "prompt": "Will this loop ever end?",
+   "prompt": "Each time the loop condition `i <= n` is tested, what will it be?",
    "options": [
     {
-     "text": "Yes",
-     "feedback": "Nothing in the body changes `i`, so `i <= n` stays True: the loop never ends. (CodeInMotion stops it at its step limit.)"
+     "text": "True every time"
     },
     {
-     "text": "No"
+     "text": "True five times, then False",
+     "feedback": "That's what would happen if something in the body changed `i`. Nothing does, so `i` stays 1 and `i <= n` is True every time."
+    },
+    {
+     "text": "False the first time",
+     "feedback": "`i` starts at 1 and `n` is 5, so `1 <= 5` is True the first time."
     }
    ],
    "answer": {
-    "fixed": 1
+    "fixed": 0
    },
    "feedback": {
-    "correct": "Right: nothing in the body updates `i`, so the condition stays True forever. CodeInMotion stops the run at its step limit."
+    "correct": "Right: nothing in the body updates `i`, so `i <= n` stays True and the loop doesn't end by itself. Run it and you'll see the program stopped from outside: CodeInMotion stops it at its step limit, as you would stop it in a console with Ctrl+C."
    },
    "source": {
     "section": "4.5",
@@ -32,7 +36,7 @@
    "provenance": {
     "generator": "authored",
     "by": "Claude (draft)",
-    "updated": "2026-12-25: chapter 4 banks (edition 2)"
+    "updated": "2026-12-26: reworded (the loop is stopped from outside, not ended by its condition)"
    }
   },
   {
