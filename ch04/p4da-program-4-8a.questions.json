@@ -1,69 +1,102 @@
 {
-  "schema": "cim3-questions/1",
-  "program": "ch04/p4da-program-4-8a.py",
-  "title": "Changing i inside a for loop",
-  "questions": [
+ "schema": "cim3-questions/1",
+ "program": "ch04/p4da-program-4-8a.py",
+ "title": "Changing i inside a for loop",
+ "questions": [
+  {
+   "id": "after-change",
+   "type": "click_statement",
+   "after": {
+    "line": 7
+   },
+   "prompt": "`i` was just changed to 11. Click the statement that runs next.",
+   "answer": {
+    "from_run": "next_statement"
+   },
+   "feedback": {
+    "correct": "Right: the body is over, so the `for` statement runs next -- and it assigns `i` the next value from `range()`.",
+    "default": "After the body's last statement, the `for` statement (line 5) runs again, to give `i` its next value."
+   },
+   "source": {
+    "section": "4.3",
+    "misconception": "Changing the loop variable in a for loop's body"
+   },
+   "provenance": {
+    "generator": "authored",
+    "by": "Claude (draft)",
+    "updated": "2026-12-25: chapter 4 banks (edition 2)"
+   }
+  },
+  {
+   "id": "i-next-pass",
+   "type": "choose",
+   "before": {
+    "line": 6
+   },
+   "occurrence": 2,
+   "prompt": "On the last pass, the body changed `i` to 11. What is `i` now?",
+   "options": [
     {
-      "id": "after-change",
-      "type": "click_statement",
-      "after": {
-        "line": 7
-      },
-      "prompt": "`i` was just changed to 11. Click the statement that runs next.",
-      "answer": {
-        "from_run": "next_statement"
-      },
-      "feedback": {
-        "correct": "Right: the body is over, so the `for` statement runs next -- and it assigns `i` the next value from `range()`.",
-        "default": "After the body's last statement, the `for` statement (line 5) runs again, to give `i` its next value."
-      },
-      "source": {
-        "section": "4.3",
-        "misconception": "Changing the loop variable in a for loop's body"
-      },
-      "provenance": {
-        "generator": "authored",
-        "by": "Claude (draft)",
-        "updated": "2026-12-25: chapter 4 banks (edition 2)"
-      }
+     "text": "2"
     },
     {
-      "id": "i-next-pass",
-      "type": "choose",
-      "before": {
-        "line": 6
-      },
-      "occurrence": 2,
-      "prompt": "On the last pass, the body changed `i` to 11. What is `i` now?",
-      "options": [
-        {
-          "text": "2"
-        },
-        {
-          "text": "12",
-          "feedback": "`for` doesn't add 1 to `i` -- it assigns `i` the next value from `range()`, which is 2."
-        },
-        {
-          "text": "11",
-          "feedback": "The change in the body doesn't carry over: `for` assigns `i` the next value from `range()`."
-        }
-      ],
-      "answer": {
-        "from_run": "value_of",
-        "name": "i"
-      },
-      "feedback": {
-        "correct": "Right: on each pass, `for` assigns `i` the next value from `range()`. Changing `i` in the body doesn't carry over to the next pass."
-      },
-      "source": {
-        "section": "4.3",
-        "misconception": "Changing the loop variable in a for loop's body"
-      },
-      "provenance": {
-        "generator": "authored",
-        "by": "Claude (draft)",
-        "updated": "2026-12-25: chapter 4 banks (edition 2)"
-      }
+     "text": "12",
+     "feedback": "`for` doesn't add 1 to `i` -- it assigns `i` the next value from `range()`, which is 2."
+    },
+    {
+     "text": "11",
+     "feedback": "The change in the body doesn't carry over: `for` assigns `i` the next value from `range()`."
     }
-  ]
+   ],
+   "answer": {
+    "from_run": "value_of",
+    "name": "i"
+   },
+   "feedback": {
+    "correct": "Right: on each pass, `for` assigns `i` the next value from `range()`. Changing `i` in the body doesn't carry over to the next pass."
+   },
+   "source": {
+    "section": "4.3",
+    "misconception": "Changing the loop variable in a for loop's body"
+   },
+   "provenance": {
+    "generator": "authored",
+    "by": "Claude (draft)",
+    "updated": "2026-12-25: chapter 4 banks (edition 2)"
+   }
+  },
+  {
+   "id": "remove-change",
+   "kind": "modify-fix",
+   "guidance": "explicit",
+   "prompt": "The table should show 1 to 5 with their squares and cubes. Delete the line that doesn't belong in the loop body.",
+   "lines": {
+    "from": 5,
+    "to": 7,
+    "delete": true
+   },
+   "answer": {
+    "delete": [
+     7
+    ]
+   },
+   "check": {
+    "run": "output"
+   },
+   "tries": 2,
+   "feedback": {
+    "correct": "Right: the for statement already gives `i` its next value; changing `i` in the body does nothing useful here.",
+    "default": "Line 7 changes `i`, but the for statement assigns `i` its next value anyway -- the line doesn't belong."
+   },
+   "source": {
+    "section": "4.3",
+    "misconception": "Changing the loop variable in a for loop's body"
+   },
+   "provenance": {
+    "generator": "authored",
+    "by": "Claude (draft)",
+    "updated": "2026-12-26: delete Fix draft (build 938 test)"
+   }
+  }
+ ]
 }
