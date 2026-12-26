@@ -1,0 +1,54 @@
+{
+  "schema": "cim3-questions/1",
+  "program": "ch04/p4da-program-4-4.py",
+  "title": "BMIs with a loop control variable",
+  "inputs": [
+    {
+      "mode": "required",
+      "value": "70"
+    },
+    {
+      "mode": "required",
+      "value": "150"
+    },
+    {
+      "mode": "required",
+      "value": "Y"
+    }
+  ],
+  "questions": [
+    {
+      "id": "capital-y",
+      "type": "choose",
+      "before": {
+        "line": 7
+      },
+      "occurrence": 2,
+      "prompt": "You typed Y (capital). Will the loop run again?",
+      "options": [
+        {
+          "text": "Yes",
+          "feedback": "The condition compares with 'y' (lowercase), and `'Y' == 'y'` is False -- string comparison is exact."
+        },
+        {
+          "text": "No"
+        }
+      ],
+      "answer": {
+        "fixed": 1
+      },
+      "feedback": {
+        "correct": "Right: `'Y' == 'y'` is False, so the loop ends after one BMI."
+      },
+      "source": {
+        "section": "4.2",
+        "misconception": "String comparison is exact (case matters)"
+      },
+      "provenance": {
+        "generator": "authored",
+        "by": "Claude (draft)",
+        "updated": "2026-12-25: chapter 4 banks (edition 2)"
+      }
+    }
+  ]
+}

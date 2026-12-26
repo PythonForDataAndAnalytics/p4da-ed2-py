@@ -1,0 +1,127 @@
+{
+  "schema": "cim3-questions/1",
+  "program": "ch04/p4da-program-4-8.py",
+  "title": "Squares and cubes (for)",
+  "questions": [
+    {
+      "id": "last-i",
+      "type": "choose",
+      "before": {
+        "line": 4
+      },
+      "prompt": "What is the last value `range(1, n+1)` will give `i`?",
+      "options": [
+        {
+          "text": "5"
+        },
+        {
+          "text": "6",
+          "feedback": "`range()` stops just before its stop value: `range(1, 6)` gives 1, 2, 3, 4, 5."
+        },
+        {
+          "text": "4",
+          "feedback": "n is 5, so the stop value is 6: `range(1, 6)` gives 1 through 5."
+        }
+      ],
+      "answer": {
+        "fixed": 0
+      },
+      "feedback": {
+        "correct": "Right: `range(1, 6)` stops just before 6 -- its last value is 5."
+      },
+      "source": {
+        "section": "4.3",
+        "misconception": "range() stops before its stop value"
+      },
+      "provenance": {
+        "generator": "authored",
+        "by": "Claude (draft)",
+        "updated": "2026-12-25: chapter 4 banks (edition 2)"
+      }
+    },
+    {
+      "id": "for-next",
+      "type": "click_statement",
+      "after": {
+        "line": 5
+      },
+      "prompt": "The body has finished its first pass. Click the statement that gives `i` its next value.",
+      "answer": {
+        "from_run": "next_statement"
+      },
+      "feedback": {
+        "correct": "Right: on each pass, the `for` statement takes the next value from `range()` and assigns it to `i`.",
+        "default": "A `for` loop has no update statement: the `for` statement itself (line 4) takes the next value from `range()` and assigns it to `i`."
+      },
+      "source": {
+        "section": "4.3",
+        "misconception": "for assigns the loop variable"
+      },
+      "provenance": {
+        "generator": "authored",
+        "by": "Claude (draft)",
+        "updated": "2026-12-25: chapter 4 banks (edition 2)"
+      }
+    },
+    {
+      "id": "rows-10",
+      "kind": "modify-change",
+      "guidance": "explicit",
+      "prompt": "Change the program so the table has 10 rows.",
+      "controls": [
+        {
+          "id": "n",
+          "control": "fill",
+          "anchor": {
+            "line": 2,
+            "text": "5"
+          },
+          "answers": [
+            "10"
+          ]
+        }
+      ],
+      "feedback": {
+        "correct": "Right: **n** is the number of rows, and `range(1, n+1)` goes from 1 to n.",
+        "default": "`range(1, n+1)` stops just before n+1 -- so **n** decides the last row."
+      },
+      "check": {
+        "key": true,
+        "run": "output"
+      },
+      "provenance": {
+        "updated": "2026-12-25: chapter 4 (edition 2) -- revised"
+      }
+    },
+    {
+      "id": "count-down",
+      "kind": "modify-change",
+      "guidance": "explicit",
+      "prompt": "Change the range so the table counts down, from n to 1.",
+      "controls": [
+        {
+          "id": "args",
+          "control": "fill",
+          "anchor": {
+            "line": 4,
+            "text": "1, n+1"
+          },
+          "answers": [
+            "n, 0, -1"
+          ]
+        }
+      ],
+      "feedback": {
+        "correct": "Right: with a step of -1, `range` counts down -- and stops just before its stop value.",
+        "default": "`range(start, stop, step)` counts down with a negative step, and stops just BEFORE stop: `range(n, 0, -1)`."
+      },
+      "check": {
+        "key": true,
+        "run": "output"
+      },
+      "provenance": {
+        "updated": "2026-12-25: chapter 4 (edition 2) -- revised"
+      }
+    }
+  ]
+}

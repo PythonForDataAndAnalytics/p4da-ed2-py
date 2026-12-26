@@ -1,0 +1,49 @@
+{
+  "schema": "cim3-questions/1",
+  "program": "ch04/p4da-program-4-17.py",
+  "title": "continue goes back to the condition",
+  "inputs": [
+    {
+      "mode": "required",
+      "value": "70"
+    },
+    {
+      "mode": "required",
+      "value": "-5"
+    },
+    {
+      "mode": "required",
+      "value": "150"
+    },
+    {
+      "mode": "required",
+      "value": "0"
+    }
+  ],
+  "questions": [
+    {
+      "id": "after-continue",
+      "type": "click_statement",
+      "after": {
+        "line": 15
+      },
+      "prompt": "You entered -5, so `continue` has just run. Click the statement that runs next.",
+      "answer": {
+        "from_run": "next_statement"
+      },
+      "feedback": {
+        "correct": "Right: `continue` skips the rest of the body and goes back to the loop condition, line 9.",
+        "default": "`continue` skips the rest of this pass: the loop condition (line 9) is checked next."
+      },
+      "source": {
+        "section": "4.7",
+        "misconception": "continue goes back to the condition"
+      },
+      "provenance": {
+        "generator": "authored",
+        "by": "Claude (draft)",
+        "updated": "2026-12-25: chapter 4 banks (edition 2)"
+      }
+    }
+  ]
+}

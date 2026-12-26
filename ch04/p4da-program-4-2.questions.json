@@ -1,0 +1,162 @@
+{
+  "schema": "cim3-questions/1",
+  "program": "ch04/p4da-program-4-2.py",
+  "title": "Cumulating user-entered numbers",
+  "inputs": [
+    {
+      "mode": "required",
+      "value": "10"
+    },
+    {
+      "mode": "required",
+      "value": "20"
+    },
+    {
+      "mode": "required",
+      "value": "0"
+    }
+  ],
+  "questions": [
+    {
+      "id": "four-parts",
+      "kind": "modify-fix",
+      "prompt": "The lines of this program are mixed up, and nothing is indented. Put them in order, and indent the loop body, so the program counts and totals the numbers entered.",
+      "start": {
+        "order": [
+          3,
+          12,
+          4,
+          10,
+          7,
+          9,
+          5,
+          6,
+          11,
+          8
+        ],
+        "flatten": [
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12
+        ],
+        "fixed": [
+          3,
+          7
+        ]
+      },
+      "tries": 2,
+      "sample": true,
+      "feedback": {
+        "correct": "Right: initialization first (count, total and the first value), then the loop condition, and an indented body that does the work and ends with the update -- reading the next value.",
+        "default": "A while loop needs initialization before it (count, total and the first value), the condition, and an indented body that does the work and ends with the update -- reading the next value, so the condition can become False."
+      },
+      "check": {
+        "run": "output"
+      },
+      "source": {
+        "section": "4.2",
+        "misconception": "The four parts of a while loop"
+      },
+      "provenance": {
+        "generator": "authored",
+        "by": "Claude (draft)",
+        "updated": "2026-12-25: chapter 4 banks (edition 2)"
+      }
+    },
+    {
+      "id": "cumulate",
+      "type": "choose",
+      "before": {
+        "line": 10
+      },
+      "occurrence": 2,
+      "prompt": "Second pass: `total` is 10.0, and you entered 20. What will `total` be after this statement?",
+      "options": [
+        {
+          "text": "30.0"
+        },
+        {
+          "text": "20.0",
+          "feedback": "`total = total + value` adds to the running total — it doesn't replace it."
+        },
+        {
+          "text": "10.0",
+          "feedback": "This statement changes `total`: the new `total` is the old `total` plus `value`."
+        }
+      ],
+      "answer": {
+        "from_run": "value_of",
+        "name": "total"
+      },
+      "feedback": {
+        "correct": "Right: the running total grows by each value — the cumulation pattern."
+      },
+      "source": {
+        "section": "4.2",
+        "misconception": "Cumulation Pattern"
+      },
+      "provenance": {
+        "generator": "authored",
+        "by": "Claude (draft)",
+        "updated": "2026-12-25: chapter 4 (edition 2) -- revised"
+      }
+    },
+    {
+      "id": "zero-not-yet-out",
+      "type": "click_statement",
+      "after": {
+        "line": 12
+      },
+      "occurrence": 2,
+      "prompt": "You entered 0. Click the statement that runs next.",
+      "answer": {
+        "from_run": "next_statement"
+      },
+      "feedback": {
+        "correct": "Right: entering 0 doesn't leave the loop by itself — the condition has to be checked first.",
+        "default": "Even after you enter 0, flow goes back to the `while` condition (line 9); only there does Python find out the loop should end."
+      },
+      "source": {
+        "section": "4.2",
+        "misconception": "The while Flow Cycle"
+      },
+      "provenance": {
+        "generator": "authored",
+        "by": "Claude (draft)",
+        "updated": "2026-12-25: chapter 4 (edition 2) -- revised"
+      }
+    },
+    {
+      "id": "exit",
+      "type": "click_statement",
+      "after": {
+        "line": 9
+      },
+      "occurrence": 3,
+      "prompt": "`value` is 0, so this condition is False. Click the statement that runs next.",
+      "answer": {
+        "from_run": "next_statement"
+      },
+      "feedback": {
+        "correct": "Right: when the condition is False, the whole body is skipped and flow continues after the loop.",
+        "default": "A False condition skips the body entirely — the next statement is the first one after the loop (line 15)."
+      },
+      "source": {
+        "section": "4.2",
+        "misconception": "The while Flow Cycle"
+      },
+      "provenance": {
+        "generator": "authored",
+        "by": "Claude (draft)",
+        "updated": "2026-12-25: chapter 4 (edition 2) -- revised"
+      }
+    }
+  ]
+}

@@ -1,0 +1,114 @@
+{
+  "schema": "cim3-questions/1",
+  "program": "ch04/p4da-program-4-12.py",
+  "title": "An infinite loop (the update is missing)",
+  "questions": [
+    {
+      "id": "will-end",
+      "type": "choose",
+      "before": {
+        "line": 8
+      },
+      "prompt": "Will this loop ever end?",
+      "options": [
+        {
+          "text": "Yes",
+          "feedback": "Nothing in the body changes `i`, so `i <= n` stays True: the loop never ends. (CodeInMotion stops it at its step limit.)"
+        },
+        {
+          "text": "No"
+        }
+      ],
+      "answer": {
+        "fixed": 1
+      },
+      "feedback": {
+        "correct": "Right: nothing in the body updates `i`, so the condition stays True forever. CodeInMotion stops the run at its step limit."
+      },
+      "source": {
+        "section": "4.5",
+        "misconception": "Infinite loop: the update is missing"
+      },
+      "provenance": {
+        "generator": "authored",
+        "by": "Claude (draft)",
+        "updated": "2026-12-25: chapter 4 banks (edition 2)"
+      }
+    },
+    {
+      "id": "i-third",
+      "type": "choose",
+      "before": {
+        "line": 10
+      },
+      "occurrence": 3,
+      "prompt": "Third pass: what is `i`?",
+      "options": [
+        {
+          "text": "1"
+        },
+        {
+          "text": "3",
+          "feedback": "That's what the table should show -- but nothing in the body changes `i`."
+        },
+        {
+          "text": "2",
+          "feedback": "Nothing in the body changes `i`: it's still 1."
+        }
+      ],
+      "answer": {
+        "from_run": "value_of",
+        "name": "i"
+      },
+      "feedback": {
+        "correct": "Right: `i` is still 1 -- nothing changes it, so every row is 1 1 1."
+      },
+      "source": {
+        "section": "4.5",
+        "misconception": "Infinite loop: the update is missing"
+      },
+      "provenance": {
+        "generator": "authored",
+        "by": "Claude (draft)",
+        "updated": "2026-12-25: chapter 4 banks (edition 2)"
+      }
+    },
+    {
+      "id": "add-update",
+      "kind": "modify-fix",
+      "guidance": "explicit",
+      "prompt": "This loop never ends: nothing in the body updates `i`. Replace the comment on line 13 with the statement that updates `i`, so the table goes from 1 to 5.",
+      "controls": [
+        {
+          "id": "update",
+          "control": "fill",
+          "anchor": {
+            "line": 13,
+            "text": "# instead, i is stuck at 1"
+          },
+          "answers": [
+            "i = i + 1",
+            "i += 1"
+          ]
+        }
+      ],
+      "tries": 2,
+      "feedback": {
+        "correct": "Right: the update changes `i` on every pass, so the condition `i <= n` eventually becomes False and the loop ends.",
+        "default": "The body needs an update that moves `i` toward the end: `i = i + 1` (or `i += 1`), so `i <= n` eventually becomes False."
+      },
+      "check": {
+        "run": "output"
+      },
+      "source": {
+        "section": "4.5",
+        "misconception": "Infinite loop: the update is missing"
+      },
+      "provenance": {
+        "generator": "authored",
+        "by": "Claude (draft)",
+        "updated": "2026-12-25: chapter 4 banks (edition 2)"
+      }
+    }
+  ]
+}

@@ -1,0 +1,45 @@
+{
+  "schema": "cim3-questions/1",
+  "program": "ch04/p4da-program-4-16.py",
+  "title": "break ends the loop",
+  "inputs": [
+    {
+      "mode": "required",
+      "value": "70"
+    },
+    {
+      "mode": "required",
+      "value": "150"
+    },
+    {
+      "mode": "required",
+      "value": "0"
+    }
+  ],
+  "questions": [
+    {
+      "id": "after-break",
+      "type": "click_statement",
+      "after": {
+        "line": 13
+      },
+      "prompt": "You entered 0, so `break` has just run. Click the statement that runs next.",
+      "answer": {
+        "from_run": "next_statement"
+      },
+      "feedback": {
+        "correct": "Right: `break` leaves the loop at once -- the program goes on after it, at line 20.",
+        "default": "`break` ends the loop immediately, without checking the condition: next is the first statement after the loop, line 20."
+      },
+      "source": {
+        "section": "4.7",
+        "misconception": "break leaves the loop"
+      },
+      "provenance": {
+        "generator": "authored",
+        "by": "Claude (draft)",
+        "updated": "2026-12-25: chapter 4 banks (edition 2)"
+      }
+    }
+  ]
+}

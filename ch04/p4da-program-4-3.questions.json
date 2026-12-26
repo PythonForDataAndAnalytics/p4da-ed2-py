@@ -1,0 +1,87 @@
+{
+  "schema": "cim3-questions/1",
+  "program": "ch04/p4da-program-4-3.py",
+  "title": "Largest of user-entered numbers",
+  "inputs": [
+    {
+      "mode": "required",
+      "value": "5"
+    },
+    {
+      "mode": "required",
+      "value": "9"
+    },
+    {
+      "mode": "required",
+      "value": "3"
+    },
+    {
+      "mode": "required",
+      "value": "0"
+    }
+  ],
+  "questions": [
+    {
+      "id": "not-larger",
+      "type": "click_statement",
+      "after": {
+        "line": 7
+      },
+      "occurrence": 3,
+      "prompt": "You entered 3. This condition was False. Click the statement that runs next.",
+      "answer": {
+        "from_run": "next_statement"
+      },
+      "feedback": {
+        "correct": "Right: 3 isn't larger than 9, so the `if` block is skipped -- the body goes on to the update: reading the next value, line 11.",
+        "default": "With the condition False, the `if` block (lines 8-9) is skipped; the body goes on to its last statement, the update on line 11."
+      },
+      "source": {
+        "section": "4.2",
+        "misconception": "Decisions inside a loop body"
+      },
+      "provenance": {
+        "generator": "authored",
+        "by": "Claude (draft)",
+        "updated": "2026-12-25: chapter 4 banks (edition 2)"
+      }
+    },
+    {
+      "id": "largest-final",
+      "type": "choose",
+      "before": {
+        "line": 14
+      },
+      "prompt": "The loop is over. What is `largest`?",
+      "options": [
+        {
+          "text": "9.0"
+        },
+        {
+          "text": "3.0",
+          "feedback": "3 came after 9, but it wasn't larger -- `largest` only changes when a value is larger."
+        },
+        {
+          "text": "0.0",
+          "feedback": "The 0 ends the loop: the condition is checked first, so the body never compares it."
+        }
+      ],
+      "answer": {
+        "from_run": "value_of",
+        "name": "largest"
+      },
+      "feedback": {
+        "correct": "Right: 9.0 was the largest value entered; later, smaller values didn't change it."
+      },
+      "source": {
+        "section": "4.2",
+        "misconception": "Tracking a largest value in a loop"
+      },
+      "provenance": {
+        "generator": "authored",
+        "by": "Claude (draft)",
+        "updated": "2026-12-25: chapter 4 banks (edition 2)"
+      }
+    }
+  ]
+}
