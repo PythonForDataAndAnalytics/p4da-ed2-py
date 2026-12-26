@@ -69,7 +69,7 @@
    "id": "remove-change",
    "kind": "modify-fix",
    "guidance": "explicit",
-   "prompt": "The table should show 1 to 5 with their squares and cubes. Delete the line that doesn't belong in the loop body.",
+   "prompt": "One line in the loop body has no effect on the output. Delete it.",
    "lines": {
     "from": 5,
     "to": 7,
@@ -83,10 +83,10 @@
    "check": {
     "run": "output"
    },
-   "tries": 2,
+   "tries": 1,
    "feedback": {
-    "correct": "Right: the for statement already gives `i` its next value; changing `i` in the body does nothing useful here.",
-    "default": "Line 7 changes `i`, but the for statement assigns `i` its next value anyway -- the line doesn't belong."
+    "correct": "Right: the `for` statement assigns `i` its next value from `range()` on every pass, so changing `i` at the end of the body has no effect.",
+    "default": "Line 7 is the one with no effect: the `for` statement assigns `i` its next value from `range()` anyway. Line 6 prints the table, so deleting it changes the output."
    },
    "source": {
     "section": "4.3",
@@ -95,7 +95,7 @@
    "provenance": {
     "generator": "authored",
     "by": "Claude (draft)",
-    "updated": "2026-12-26: delete Fix draft (build 938 test)"
+    "updated": "2026-12-26: delete Fix (no-effect wording, 1 try)"
    }
   }
  ]
