@@ -58,7 +58,8 @@
         "default": "A while loop needs initialization before it (count, total and the first value), the condition, and an indented body that does the work and ends with the update -- reading the next value, so the condition can become False."
       },
       "check": {
-        "run": "output"
+        "run": "output",
+        "headings": false
       },
       "source": {
         "section": "4.2",
@@ -67,7 +68,7 @@
       "provenance": {
         "generator": "authored",
         "by": "Claude (draft)",
-        "updated": "2026-12-25: chapter 4 banks (edition 2)"
+        "updated": "2026-12-25: headings false -- the first input may go with the initialization (Dan)"
       }
     },
     {
