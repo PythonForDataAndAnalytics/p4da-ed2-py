@@ -19,7 +19,7 @@
    "before": {
     "line": 13
    },
-   "prompt": "Which parameter will receive the value of `cost`?",
+   "prompt": "Which function parameter will be set to `cost`'s value?",
    "options": [
     {
      "text": "unitCost"
@@ -29,8 +29,8 @@
      "feedback": "Arguments go to parameters by position: the first argument, `count`, goes to `numberItems`; the second, `cost`, to `unitCost`."
     },
     {
-     "text": "A new cost variable in the function",
-     "feedback": "The function has no `cost` of its own: `cost`'s value goes to the parameter in the same position, `unitCost`. The names don't have to match."
+     "text": "totalCost",
+     "feedback": "`totalCost` is a variable inside the function, but not a parameter — it gets its value from the calculation in line 5."
     }
    ],
    "answer": {
@@ -46,7 +46,7 @@
    "provenance": {
     "generator": "authored",
     "by": "Claude (draft)",
-    "updated": "2026-12-26: revised after Dan's first pass (inputs 4 and $25, second questions, wording)"
+    "updated": "2026-12-27: prompt and third option (totalCost) per Dan"
    }
   },
   {
