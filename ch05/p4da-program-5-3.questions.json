@@ -37,7 +37,7 @@
     "fixed": 0
    },
    "feedback": {
-    "correct": "Right: by position — `count` → `numberItems`, `cost` → `unitCost`. Watch the values go into the function."
+    "correct": "Right: by position — `count` → `numberItems`, `cost` → `unitCost`."
    },
    "source": {
     "section": "5.2",
@@ -73,7 +73,7 @@
     "fixed": 0
    },
    "feedback": {
-    "correct": "Right: `return` sends the value back to the call, and line 13 assigns it to `total`. Watch it travel."
+    "correct": "Right: `return` sends the value back to the call, and line 13 assigns it to `total`."
    },
    "source": {
     "section": "5.2",

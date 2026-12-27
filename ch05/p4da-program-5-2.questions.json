@@ -112,7 +112,7 @@
     "fixed": 1
    },
    "feedback": {
-    "correct": "Right: `totalCost` is local. It exists only while the function runs — watch its scope leave Names when the function returns."
+    "correct": "Right: `totalCost` is local. It exists only while the function runs — when the function returns, its scope leaves Names."
    },
    "source": {
     "section": "5.1",
