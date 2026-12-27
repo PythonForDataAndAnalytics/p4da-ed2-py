@@ -9,7 +9,7 @@
   },
   {
    "mode": "required",
-   "value": "17.50"
+   "value": "25"
   }
  ],
  "questions": [
@@ -29,7 +29,7 @@
      "feedback": "Arguments go to parameters by position: the first argument, `count`, goes to `numberItems`; the second, `cost`, to `unitCost`."
     },
     {
-     "text": "A new variable named cost inside the function",
+     "text": "A new cost variable in the function",
      "feedback": "The function has no `cost` of its own: `cost`'s value goes to the parameter in the same position, `unitCost`. The names don't have to match."
     }
    ],
@@ -46,7 +46,43 @@
    "provenance": {
     "generator": "authored",
     "by": "Claude (draft)",
-    "updated": "2026-12-26: chapter 5 banks (edition 2)"
+    "updated": "2026-12-26: revised after Dan's first pass (inputs 4 and $25, second questions, wording)"
+   }
+  },
+  {
+   "id": "returns-to",
+   "type": "choose",
+   "before": {
+    "line": 6
+   },
+   "prompt": "When this statement returns `totalCost`, which variable will receive its value?",
+   "options": [
+    {
+     "text": "total"
+    },
+    {
+     "text": "totalCost",
+     "feedback": "`totalCost` is the function's own variable, and it ends with the call. Its value goes back to the call in line 13, which assigns it to `total`."
+    },
+    {
+     "text": "count",
+     "feedback": "`count` was sent in. The returned value goes to the variable the call is assigned to, `total`."
+    }
+   ],
+   "answer": {
+    "fixed": 0
+   },
+   "feedback": {
+    "correct": "Right: `return` sends the value back to the call, and line 13 assigns it to `total`. Watch it travel."
+   },
+   "source": {
+    "section": "5.2",
+    "misconception": "Where a returned value goes"
+   },
+   "provenance": {
+    "generator": "authored",
+    "by": "Claude (draft)",
+    "updated": "2026-12-26: revised after Dan's first pass (inputs 4 and $25, second questions, wording)"
    }
   }
  ]

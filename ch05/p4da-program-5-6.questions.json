@@ -5,31 +5,77 @@
  "inputs": [
   {
    "mode": "required",
-   "value": "3"
+   "value": "4"
   },
   {
    "mode": "required",
-   "value": "17.50"
+   "value": "25"
   }
  ],
  "questions": [
+  {
+   "id": "fix-unpack",
+   "kind": "modify-fix",
+   "guidance": "explicit",
+   "prompt": "This program prints \"Pre-tax: $ 7.5\" and \"Tax: $ 100.0\" — swapped. Fix the statement that receives them.",
+   "start": {
+    "replace": [
+     {
+      "line": 14,
+      "text": "pretax, tax =",
+      "with": "tax, pretax ="
+     }
+    ]
+   },
+   "controls": [
+    {
+     "id": "names",
+     "control": "fill",
+     "anchor": {
+      "line": 14,
+      "text": "tax, pretax"
+     },
+     "answers": [
+      "pretax, tax"
+     ]
+    }
+   ],
+   "tries": 2,
+   "check": {
+    "key": true,
+    "run": "output"
+   },
+   "feedback": {
+    "correct": "Right: results are unpacked by position — the first result to the first name, the second to the second.",
+    "default": "`return pretaxCost, salesTax` sends the pre-tax cost first, so the first name on the left receives it: `pretax, tax = …`."
+   },
+   "source": {
+    "section": "5.3",
+    "misconception": "Unpacking order doesn't matter"
+   },
+   "provenance": {
+    "generator": "authored",
+    "by": "Claude (draft)",
+    "updated": "2026-12-26: revised after Dan's first pass (inputs 4 and $25, second questions, wording)"
+   }
+  },
   {
    "id": "tax-unpacked",
    "type": "choose",
    "before": {
     "line": 14
    },
-   "prompt": "You entered 3 and 17.50. What will `tax` be after this statement?",
+   "prompt": "You entered 4 and 25. What will `tax` be after this statement?",
    "options": [
     {
-     "text": "3.94"
+     "text": "7.5"
     },
     {
-     "text": "52.5",
-     "feedback": "52.5 is the first result, which goes to `pretax`. The two results go to the two names in order."
+     "text": "100.0",
+     "feedback": "100.0 is the first result, which goes to `pretax`. The two results go to the two names in order."
     },
     {
-     "text": "(52.5, 3.94)",
+     "text": "(100.0, 7.5)",
      "feedback": "The two results are unpacked: the first to `pretax`, the second to `tax`."
     }
    ],
@@ -38,7 +84,7 @@
     "name": "tax"
    },
    "feedback": {
-    "correct": "Right: `return pretaxCost, salesTax` sends two results back, and the assignment unpacks them in order. `tax` gets 3.94 (3.9375 rounded to cents)."
+    "correct": "Right: `return pretaxCost, salesTax` sends two results back, and the assignment unpacks them in order. `tax` gets 7.5."
    },
    "source": {
     "section": "5.3",
@@ -47,7 +93,7 @@
    "provenance": {
     "generator": "authored",
     "by": "Claude (draft)",
-    "updated": "2026-12-26: chapter 5 banks (edition 2)"
+    "updated": "2026-12-26: revised after Dan's first pass (inputs 4 and $25, second questions, wording)"
    }
   }
  ]

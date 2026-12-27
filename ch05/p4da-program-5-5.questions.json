@@ -9,7 +9,7 @@
   },
   {
    "mode": "required",
-   "value": "17.25"
+   "value": "20.50"
   }
  ],
  "questions": [
@@ -29,7 +29,7 @@
      "feedback": "2 is the default, used only when a call doesn't give `decimals`. This call does: `decimals=0`."
     },
     {
-     "text": "An error: decimals is given out of order",
+     "text": "An error: decimals is out of order",
      "feedback": "A named argument is matched by its name, not its position — it comes after the positional ones."
     }
    ],
@@ -46,7 +46,7 @@
    "provenance": {
     "generator": "authored",
     "by": "Claude (draft)",
-    "updated": "2026-12-26: chapter 5 banks (edition 2)"
+    "updated": "2026-12-26: revised after Dan's first pass (inputs 4 and $25, second questions, wording)"
    }
   },
   {
@@ -58,15 +58,15 @@
    "prompt": "`round()` is a function too. What will `pretaxCost` be after this statement?",
    "options": [
     {
-     "text": "52.0"
+     "text": "62.0"
     },
     {
-     "text": "51.75",
-     "feedback": "51.75 is 3 × 17.25 before rounding. `round(…, 0)` rounds it to a whole number (as a float)."
+     "text": "61.5",
+     "feedback": "61.5 is 3 × 20.50 before rounding. `round(…, 0)` rounds it to a whole number (as a float)."
     },
     {
-     "text": "51.0",
-     "feedback": "`round()` goes to the nearest whole number, so 51.75 rounds up, to 52.0."
+     "text": "61.0",
+     "feedback": "`round()` goes to the nearest whole number, so 61.5 rounds up, to 62.0."
     }
    ],
    "answer": {
@@ -74,7 +74,7 @@
     "name": "pretaxCost"
    },
    "feedback": {
-    "correct": "Right: `round()` is called like your own functions — arguments in, a result back. 51.75 to 0 decimals is 52.0."
+    "correct": "Right: `round()` is called like your own functions — arguments in, a result back. 61.5 to 0 decimals is 62.0."
    },
    "source": {
     "section": "5.3",
@@ -83,7 +83,7 @@
    "provenance": {
     "generator": "authored",
     "by": "Claude (draft)",
-    "updated": "2026-12-26: chapter 5 banks (edition 2)"
+    "updated": "2026-12-26: revised after Dan's first pass (inputs 4 and $25, second questions, wording)"
    }
   }
  ]

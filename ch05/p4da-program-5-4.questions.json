@@ -5,11 +5,11 @@
  "inputs": [
   {
    "mode": "required",
-   "value": "3"
+   "value": "4"
   },
   {
    "mode": "required",
-   "value": "17.50"
+   "value": "25"
   }
  ],
  "questions": [
@@ -17,7 +17,7 @@
    "id": "fix-arg-order",
    "kind": "modify-fix",
    "guidance": "explicit",
-   "prompt": "For 3 books at $17.50, this program prints a total of 4.1625 — far too low. Fix the call.",
+   "prompt": "For 4 books at $25, this program prints a total of 7.8 — far too low. Fix the call.",
    "start": {
     "replace": [
      {
@@ -56,7 +56,7 @@
    "provenance": {
     "generator": "authored",
     "by": "Claude (draft)",
-    "updated": "2026-12-26: chapter 5 banks (edition 2)"
+    "updated": "2026-12-26: revised after Dan's first pass (inputs 4 and $25, second questions, wording)"
    }
   },
   {
@@ -65,18 +65,18 @@
    "before": {
     "line": 12
    },
-   "prompt": "You entered 3 and 17.50. What will `total` be after this statement?",
+   "prompt": "You entered 4 and 25. What will `total` be after this statement?",
    "options": [
     {
-     "text": "56.4375"
+     "text": "107.5"
     },
     {
-     "text": "52.5",
-     "feedback": "52.5 is the pre-tax cost. The function adds 7.5% tax before it returns."
+     "text": "100.0",
+     "feedback": "100.0 is the pre-tax cost. The function adds 7.5% tax before it returns."
     },
     {
-     "text": "3.9375",
-     "feedback": "3.9375 is the tax alone. The function returns the cost after tax: `pretaxCost * (1 + taxRate)`."
+     "text": "7.5",
+     "feedback": "7.5 is the tax alone. The function returns the cost after tax: `pretaxCost * (1 + taxRate)`."
     }
    ],
    "answer": {
@@ -84,16 +84,16 @@
     "name": "total"
    },
    "feedback": {
-    "correct": "Right: 3 × 17.50 = 52.5, times 1.075 is 56.4375 — returned to the call and stored in `total`."
+    "correct": "Right: 4 × 25.0 = 100.0, times 1.075 is 107.5 — returned to the call and stored in `total`."
    },
    "source": {
     "section": "5.2",
-    "misconception": "What a call gives back"
+    "misconception": "What a call returns"
    },
    "provenance": {
     "generator": "authored",
     "by": "Claude (draft)",
-    "updated": "2026-12-26: chapter 5 banks (edition 2)"
+    "updated": "2026-12-26: revised after Dan's first pass (inputs 4 and $25, second questions, wording)"
    }
   }
  ]

@@ -13,7 +13,7 @@
    "id": "fix-return",
    "kind": "modify-fix",
    "guidance": "explicit",
-   "prompt": "This program prints 70.0, then \"Total: $ None\". Fix the function so it gives its result back to the caller.",
+   "prompt": "This program prints 70.0, then \"Total: $ None\". Fix the function so it returns its result to the caller.",
    "start": {
     "replace": [
      {
@@ -43,16 +43,16 @@
    },
    "feedback": {
     "correct": "Right: `return` sends the value back to the call, where `total = calcTotal(count)` assigns it. `print()` only displays it.",
-    "default": "`print()` displays a value but doesn't give it back, and a function with no `return` gives back `None`. `return totalCost` sends the value back to the call."
+    "default": "`print()` displays a value but doesn't return it, and a function with no `return` returns `None`. `return totalCost` sends the value back to the call."
    },
    "source": {
     "section": "5.4",
-    "misconception": "Printing a result is returning it; no return gives None"
+    "misconception": "Printing a result is returning it; no return returns None"
    },
    "provenance": {
     "generator": "authored",
     "by": "Claude (draft)",
-    "updated": "2026-12-26: chapter 5 banks (edition 2)"
+    "updated": "2026-12-26: revised after Dan's first pass (inputs 4 and $25, second questions, wording)"
    }
   },
   {
@@ -72,7 +72,7 @@
     },
     {
      "text": "None",
-     "feedback": "`None` would mean the function returned nothing. It returns `totalCost`, so the call gives back 70.0."
+     "feedback": "`None` would mean the function returned nothing. It returns `totalCost`, so the call returns 70.0."
     }
    ],
    "answer": {
@@ -84,12 +84,12 @@
    },
    "source": {
     "section": "5.1",
-    "misconception": "What a call gives back"
+    "misconception": "What a call returns"
    },
    "provenance": {
     "generator": "authored",
     "by": "Claude (draft)",
-    "updated": "2026-12-26: chapter 5 banks (edition 2)"
+    "updated": "2026-12-26: revised after Dan's first pass (inputs 4 and $25, second questions, wording)"
    }
   },
   {
@@ -121,7 +121,7 @@
    "provenance": {
     "generator": "authored",
     "by": "Claude (draft)",
-    "updated": "2026-12-26: chapter 5 banks (edition 2)"
+    "updated": "2026-12-26: revised after Dan's first pass (inputs 4 and $25, second questions, wording)"
    }
   }
  ]

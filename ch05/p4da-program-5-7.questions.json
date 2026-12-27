@@ -5,31 +5,31 @@
  "inputs": [
   {
    "mode": "required",
-   "value": "3"
+   "value": "4"
   },
   {
    "mode": "required",
-   "value": "17.50"
+   "value": "25"
   }
  ],
  "questions": [
   {
-   "id": "display-gives-back",
+   "id": "display-returns",
    "type": "choose",
    "before": {
     "line": 24
    },
-   "prompt": "What will `displaySales(pretax, tax)` give back?",
+   "prompt": "What will `displaySales(pretax, tax)` return?",
    "options": [
     {
      "text": "None"
     },
     {
      "text": "The three lines it prints",
-     "feedback": "Printing shows the lines in the console; it doesn't give them back to the caller."
+     "feedback": "Printing shows the lines in the console; it doesn't return them to the caller."
     },
     {
-     "text": "56.44, the total",
+     "text": "107.5, the total",
      "feedback": "The function prints the total but doesn't return it: its `return` (line 14) has no value."
     }
    ],
@@ -37,7 +37,7 @@
     "fixed": 0
    },
    "feedback": {
-    "correct": "Right: `print()` displays, and a bare `return` — like no `return` at all — gives back `None`. Here nothing uses the result, so that's fine."
+    "correct": "Right: `print()` displays, and a bare `return`, like no `return` at all, returns `None`. Nothing uses the result here, so that's fine."
    },
    "source": {
     "section": "5.4",
@@ -46,7 +46,43 @@
    "provenance": {
     "generator": "authored",
     "by": "Claude (draft)",
-    "updated": "2026-12-26: chapter 5 banks (edition 2)"
+    "updated": "2026-12-26: revised after Dan's first pass (inputs 4 and $25, second questions, wording)"
+   }
+  },
+  {
+   "id": "same-name",
+   "type": "choose",
+   "before": {
+    "line": 11
+   },
+   "prompt": "Inside `displaySales`, what is `pretax`?",
+   "options": [
+    {
+     "text": "Its own parameter, with the program's value"
+    },
+    {
+     "text": "The program's pretax variable",
+     "feedback": "Two variables share the name: the program's, and the function's parameter — Names shows both, one in each scope. The call copied the value across."
+    },
+    {
+     "text": "A link back to the program's pretax",
+     "feedback": "The parameter is the function's own variable. Changing it would change only the function's copy, not the program's `pretax`."
+    }
+   ],
+   "answer": {
+    "fixed": 0
+   },
+   "feedback": {
+    "correct": "Right: same name, different variables. The parameter `pretax` received the value of the program's `pretax` — an argument and its parameter can share a name, or not."
+   },
+   "source": {
+    "section": "5.4",
+    "misconception": "A parameter and an argument with the same name are one variable"
+   },
+   "provenance": {
+    "generator": "authored",
+    "by": "Claude (draft)",
+    "updated": "2026-12-26: revised after Dan's first pass (inputs 4 and $25, second questions, wording)"
    }
   }
  ]

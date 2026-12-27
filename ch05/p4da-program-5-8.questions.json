@@ -5,11 +5,11 @@
  "inputs": [
   {
    "mode": "required",
-   "value": "3"
+   "value": "4"
   },
   {
    "mode": "required",
-   "value": "17.50"
+   "value": "25"
   }
  ],
  "questions": [
@@ -46,7 +46,7 @@
    "provenance": {
     "generator": "authored",
     "by": "Claude (draft)",
-    "updated": "2026-12-26: chapter 5 banks (edition 2)"
+    "updated": "2026-12-26: revised after Dan's first pass (inputs 4 and $25, second questions, wording)"
    }
   },
   {
@@ -55,10 +55,10 @@
    "before": {
     "line": 7
    },
-   "prompt": "The function's `count` is 3. How will the program's `count` (line 22) get 3?",
+   "prompt": "The function's `count` is 4. How will the program's `count` (line 22) get 4?",
    "options": [
     {
-     "text": "return sends the value back, and line 22 assigns it"
+     "text": "Line 22 assigns the returned value"
     },
     {
      "text": "It's the same variable",
@@ -82,7 +82,7 @@
    "provenance": {
     "generator": "authored",
     "by": "Claude (draft)",
-    "updated": "2026-12-26: chapter 5 banks (edition 2)"
+    "updated": "2026-12-26: revised after Dan's first pass (inputs 4 and $25, second questions, wording)"
    }
   }
  ]
