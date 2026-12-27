@@ -1,0 +1,53 @@
+{
+ "schema": "cim3-questions/1",
+ "program": "ch05/p4da-program-5-3.py",
+ "title": "Two inputs, one output (positional arguments)",
+ "inputs": [
+  {
+   "mode": "required",
+   "value": "4"
+  },
+  {
+   "mode": "required",
+   "value": "17.50"
+  }
+ ],
+ "questions": [
+  {
+   "id": "param-receives",
+   "type": "choose",
+   "before": {
+    "line": 13
+   },
+   "prompt": "Which parameter will receive the value of `cost`?",
+   "options": [
+    {
+     "text": "unitCost"
+    },
+    {
+     "text": "numberItems",
+     "feedback": "Arguments go to parameters by position: the first argument, `count`, goes to `numberItems`; the second, `cost`, to `unitCost`."
+    },
+    {
+     "text": "A new variable named cost inside the function",
+     "feedback": "The function has no `cost` of its own: `cost`'s value goes to the parameter in the same position, `unitCost`. The names don't have to match."
+    }
+   ],
+   "answer": {
+    "fixed": 0
+   },
+   "feedback": {
+    "correct": "Right: by position — `count` → `numberItems`, `cost` → `unitCost`. Watch the values go into the function."
+   },
+   "source": {
+    "section": "5.2",
+    "misconception": "Arguments match parameters by name"
+   },
+   "provenance": {
+    "generator": "authored",
+    "by": "Claude (draft)",
+    "updated": "2026-12-26: chapter 5 banks (edition 2)"
+   }
+  }
+ ]
+}

@@ -1,0 +1,84 @@
+{
+ "schema": "cim3-questions/1",
+ "program": "ch05/p4da-program-5-9.py",
+ "title": "main() calling three functions",
+ "inputs": [
+  {
+   "mode": "required",
+   "value": "3"
+  },
+  {
+   "mode": "required",
+   "value": "17.50"
+  }
+ ],
+ "questions": [
+  {
+   "id": "reorder-main",
+   "kind": "modify-fix",
+   "prompt": "The three calls in `main()` are out of order. Put them in input, processing, output order, so the program gives the sample session.",
+   "start": {
+    "order": [
+     24,
+     22,
+     23
+    ]
+   },
+   "tries": 2,
+   "sample": true,
+   "check": {
+    "key": true,
+    "run": "output"
+   },
+   "feedback": {
+    "correct": "Right: get the inputs, calculate, then display — input, processing, output, one function each.",
+    "default": "Each call needs what the one before it returned: `calcTotal()` needs `count` and `cost` from `getSalesInfo()`, and `displaySales()` needs `pretax` and `tax`."
+   },
+   "source": {
+    "section": "5.5",
+    "misconception": "IPO with functions"
+   },
+   "provenance": {
+    "generator": "authored",
+    "by": "Claude (draft)",
+    "updated": "2026-12-26: chapter 5 banks (edition 2)"
+   }
+  },
+  {
+   "id": "no-main-call",
+   "type": "choose",
+   "before": {
+    "line": 26
+   },
+   "prompt": "If this last line were missing, what would the program print?",
+   "options": [
+    {
+     "text": "Nothing: the functions would be defined but never called"
+    },
+    {
+     "text": "The same session",
+     "feedback": "Defining `main()` doesn't run it. Without this line, nothing calls `main()`, so none of the functions runs."
+    },
+    {
+     "text": "An error",
+     "feedback": "Defining functions and never calling them isn't an error: the program just ends, silently."
+    }
+   ],
+   "answer": {
+    "fixed": 0
+   },
+   "feedback": {
+    "correct": "Right: `def` only defines. Without `main()`, nothing calls anything, and the program ends without printing."
+   },
+   "source": {
+    "section": "5.5",
+    "misconception": "Forgetting to call main()"
+   },
+   "provenance": {
+    "generator": "authored",
+    "by": "Claude (draft)",
+    "updated": "2026-12-26: chapter 5 banks (edition 2)"
+   }
+  }
+ ]
+}

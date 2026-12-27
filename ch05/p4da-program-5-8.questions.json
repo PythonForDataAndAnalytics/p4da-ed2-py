@@ -1,0 +1,89 @@
+{
+ "schema": "cim3-questions/1",
+ "program": "ch05/p4da-program-5-8.py",
+ "title": "Three functions (an input function)",
+ "inputs": [
+  {
+   "mode": "required",
+   "value": "3"
+  },
+  {
+   "mode": "required",
+   "value": "17.50"
+  }
+ ],
+ "questions": [
+  {
+   "id": "input-not-param",
+   "type": "choose",
+   "before": {
+    "line": 22
+   },
+   "prompt": "`getSalesInfo()` has no parameters. Where will its `count` get its value?",
+   "options": [
+    {
+     "text": "From the user, at input()"
+    },
+    {
+     "text": "From an argument in the call",
+     "feedback": "The call `getSalesInfo()` sends nothing: its parentheses are empty. The function asks the user itself."
+    },
+    {
+     "text": "From the program's count",
+     "feedback": "The program's `count` doesn't exist yet: line 22 assigns it after the function returns."
+    }
+   ],
+   "answer": {
+    "fixed": 0
+   },
+   "feedback": {
+    "correct": "Right: no parameters, so nothing comes in. The function gets its data from the user, then returns it."
+   },
+   "source": {
+    "section": "5.4",
+    "misconception": "Arguments and input() are the same thing"
+   },
+   "provenance": {
+    "generator": "authored",
+    "by": "Claude (draft)",
+    "updated": "2026-12-26: chapter 5 banks (edition 2)"
+   }
+  },
+  {
+   "id": "two-counts",
+   "type": "choose",
+   "before": {
+    "line": 7
+   },
+   "prompt": "The function's `count` is 3. How will the program's `count` (line 22) get 3?",
+   "options": [
+    {
+     "text": "return sends the value back, and line 22 assigns it"
+    },
+    {
+     "text": "It's the same variable",
+     "feedback": "They're two variables: one local to `getSalesInfo`, one in the program. Same name, different places — the value travels by `return`."
+    },
+    {
+     "text": "input() sets both",
+     "feedback": "`input()` sets only the function's `count`. The program's `count` gets its value from the call's result."
+    }
+   ],
+   "answer": {
+    "fixed": 0
+   },
+   "feedback": {
+    "correct": "Right: the local `count` ends with the call; its value goes back by `return`, and line 22 assigns it to the program's own `count`."
+   },
+   "source": {
+    "section": "5.1",
+    "misconception": "A local and a global with the same name are one variable"
+   },
+   "provenance": {
+    "generator": "authored",
+    "by": "Claude (draft)",
+    "updated": "2026-12-26: chapter 5 banks (edition 2)"
+   }
+  }
+ ]
+}

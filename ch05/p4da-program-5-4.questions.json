@@ -1,0 +1,100 @@
+{
+ "schema": "cim3-questions/1",
+ "program": "ch05/p4da-program-5-4.py",
+ "title": "Three inputs, one a constant (argument order)",
+ "inputs": [
+  {
+   "mode": "required",
+   "value": "3"
+  },
+  {
+   "mode": "required",
+   "value": "17.50"
+  }
+ ],
+ "questions": [
+  {
+   "id": "fix-arg-order",
+   "kind": "modify-fix",
+   "guidance": "explicit",
+   "prompt": "For 3 books at $17.50, this program prints a total of 4.1625 — far too low. Fix the call.",
+   "start": {
+    "replace": [
+     {
+      "line": 12,
+      "text": "count, cost, .075",
+      "with": "count, .075, cost"
+     }
+    ]
+   },
+   "controls": [
+    {
+     "id": "args",
+     "control": "fill",
+     "anchor": {
+      "line": 12,
+      "text": "count, .075, cost"
+     },
+     "answers": [
+      "count, cost, .075"
+     ]
+    }
+   ],
+   "tries": 2,
+   "check": {
+    "key": true,
+    "run": "output"
+   },
+   "feedback": {
+    "correct": "Right: arguments go to parameters by position, so the call's order must match `numberItems, unitCost, taxRate`.",
+    "default": "Python matches arguments to parameters by position: `.075`, second, went to `unitCost`, and `cost`, third, went to `taxRate`. The call needs `count, cost, .075`."
+   },
+   "source": {
+    "section": "5.2",
+    "misconception": "Argument order doesn't matter"
+   },
+   "provenance": {
+    "generator": "authored",
+    "by": "Claude (draft)",
+    "updated": "2026-12-26: chapter 5 banks (edition 2)"
+   }
+  },
+  {
+   "id": "total-after",
+   "type": "choose",
+   "before": {
+    "line": 12
+   },
+   "prompt": "You entered 3 and 17.50. What will `total` be after this statement?",
+   "options": [
+    {
+     "text": "56.4375"
+    },
+    {
+     "text": "52.5",
+     "feedback": "52.5 is the pre-tax cost. The function adds 7.5% tax before it returns."
+    },
+    {
+     "text": "3.9375",
+     "feedback": "3.9375 is the tax alone. The function returns the cost after tax: `pretaxCost * (1 + taxRate)`."
+    }
+   ],
+   "answer": {
+    "from_run": "value_of",
+    "name": "total"
+   },
+   "feedback": {
+    "correct": "Right: 3 × 17.50 = 52.5, times 1.075 is 56.4375 — returned to the call and stored in `total`."
+   },
+   "source": {
+    "section": "5.2",
+    "misconception": "What a call gives back"
+   },
+   "provenance": {
+    "generator": "authored",
+    "by": "Claude (draft)",
+    "updated": "2026-12-26: chapter 5 banks (edition 2)"
+   }
+  }
+ ]
+}

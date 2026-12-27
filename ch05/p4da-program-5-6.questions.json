@@ -1,0 +1,54 @@
+{
+ "schema": "cim3-questions/1",
+ "program": "ch05/p4da-program-5-6.py",
+ "title": "Returning two results",
+ "inputs": [
+  {
+   "mode": "required",
+   "value": "3"
+  },
+  {
+   "mode": "required",
+   "value": "17.50"
+  }
+ ],
+ "questions": [
+  {
+   "id": "tax-unpacked",
+   "type": "choose",
+   "before": {
+    "line": 14
+   },
+   "prompt": "You entered 3 and 17.50. What will `tax` be after this statement?",
+   "options": [
+    {
+     "text": "3.94"
+    },
+    {
+     "text": "52.5",
+     "feedback": "52.5 is the first result, which goes to `pretax`. The two results go to the two names in order."
+    },
+    {
+     "text": "(52.5, 3.94)",
+     "feedback": "The two results are unpacked: the first to `pretax`, the second to `tax`."
+    }
+   ],
+   "answer": {
+    "from_run": "value_of",
+    "name": "tax"
+   },
+   "feedback": {
+    "correct": "Right: `return pretaxCost, salesTax` sends two results back, and the assignment unpacks them in order. `tax` gets 3.94 (3.9375 rounded to cents)."
+   },
+   "source": {
+    "section": "5.3",
+    "misconception": "Returning several results"
+   },
+   "provenance": {
+    "generator": "authored",
+    "by": "Claude (draft)",
+    "updated": "2026-12-26: chapter 5 banks (edition 2)"
+   }
+  }
+ ]
+}

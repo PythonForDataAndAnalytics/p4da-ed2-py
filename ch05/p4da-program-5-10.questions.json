@@ -1,0 +1,78 @@
+{
+ "schema": "cim3-questions/1",
+ "program": "ch05/p4da-program-5-10.py",
+ "title": "if inside a function",
+ "inputs": [
+  {
+   "mode": "required",
+   "value": "12"
+  },
+  {
+   "mode": "required",
+   "value": "10.00"
+  }
+ ],
+ "questions": [
+  {
+   "id": "else-next",
+   "type": "click_statement",
+   "after": {
+    "line": 5
+   },
+   "prompt": "You entered 12. This condition was False. Click the statement that runs next.",
+   "answer": {
+    "from_run": "next_statement"
+   },
+   "feedback": {
+    "correct": "Right: with 12 items, `numberItems < 10` is False, so the `else` block runs — the 10% discount.",
+    "default": "The condition is False, so Python skips the `if` block and runs the `else` block: line 8."
+   },
+   "source": {
+    "section": "5.7",
+    "misconception": "Decisions inside a function"
+   },
+   "provenance": {
+    "generator": "authored",
+    "by": "Claude (draft)",
+    "updated": "2026-12-26: chapter 5 banks (edition 2)"
+   }
+  },
+  {
+   "id": "pretax",
+   "type": "choose",
+   "before": {
+    "line": 9
+   },
+   "prompt": "What will `pretaxCost` be after this statement?",
+   "options": [
+    {
+     "text": "108.0"
+    },
+    {
+     "text": "120.0",
+     "feedback": "120.0 is before the discount: 12 or more items get `discountFactor` 0.9."
+    },
+    {
+     "text": "12.0",
+     "feedback": "12.0 is the discount itself. The cost is 120.0 × 0.9."
+    }
+   ],
+   "answer": {
+    "from_run": "value_of",
+    "name": "pretaxCost"
+   },
+   "feedback": {
+    "correct": "Right: 12 × 10.0 × 0.9 = 108.0."
+   },
+   "source": {
+    "section": "5.7",
+    "misconception": "Decisions inside a function"
+   },
+   "provenance": {
+    "generator": "authored",
+    "by": "Claude (draft)",
+    "updated": "2026-12-26: chapter 5 banks (edition 2)"
+   }
+  }
+ ]
+}

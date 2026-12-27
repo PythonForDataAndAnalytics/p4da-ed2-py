@@ -1,0 +1,53 @@
+{
+ "schema": "cim3-questions/1",
+ "program": "ch05/p4da-program-5-7.py",
+ "title": "Two functions (a display function)",
+ "inputs": [
+  {
+   "mode": "required",
+   "value": "3"
+  },
+  {
+   "mode": "required",
+   "value": "17.50"
+  }
+ ],
+ "questions": [
+  {
+   "id": "display-gives-back",
+   "type": "choose",
+   "before": {
+    "line": 24
+   },
+   "prompt": "What will `displaySales(pretax, tax)` give back?",
+   "options": [
+    {
+     "text": "None"
+    },
+    {
+     "text": "The three lines it prints",
+     "feedback": "Printing shows the lines in the console; it doesn't give them back to the caller."
+    },
+    {
+     "text": "56.44, the total",
+     "feedback": "The function prints the total but doesn't return it: its `return` (line 14) has no value."
+    }
+   ],
+   "answer": {
+    "fixed": 0
+   },
+   "feedback": {
+    "correct": "Right: `print()` displays, and a bare `return` — like no `return` at all — gives back `None`. Here nothing uses the result, so that's fine."
+   },
+   "source": {
+    "section": "5.4",
+    "misconception": "Printing a result is returning it"
+   },
+   "provenance": {
+    "generator": "authored",
+    "by": "Claude (draft)",
+    "updated": "2026-12-26: chapter 5 banks (edition 2)"
+   }
+  }
+ ]
+}
