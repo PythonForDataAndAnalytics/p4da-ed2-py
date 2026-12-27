@@ -9,7 +9,7 @@
   },
   {
    "mode": "required",
-   "value": "20.50"
+   "value": "20.55"
   }
  ],
  "questions": [
@@ -19,7 +19,7 @@
    "before": {
     "line": 14
    },
-   "prompt": "What will `decimals` be inside the function?",
+   "prompt": "What will be the value of the local variable `decimals` within the function `calcTotal()`?",
    "options": [
     {
      "text": "0"
@@ -46,7 +46,7 @@
    "provenance": {
     "generator": "authored",
     "by": "Claude (draft)",
-    "updated": "2026-12-26: revised after Dan's first pass (inputs 4 and $25, second questions, wording)"
+    "updated": "2026-12-27: Dan's review (Q1 wording; inputs 3 and 20.55; Q2 options)"
    }
   },
   {
@@ -61,12 +61,12 @@
      "text": "62.0"
     },
     {
-     "text": "61.5",
-     "feedback": "61.5 is 3 × 20.50 before rounding. `round(…, 0)` rounds it to a whole number (as a float)."
+     "text": "61.65",
+     "feedback": "61.65 is 3 × 20.55 before rounding. `round(…, 0)` rounds it to a whole number."
     },
     {
-     "text": "61.0",
-     "feedback": "`round()` goes to the nearest whole number, so 61.5 rounds up, to 62.0."
+     "text": "62",
+     "feedback": "Close: with a second argument, even 0, `round()` returns a float: 62.0. (`round(61.65)`, with no second argument, would return the int 62.)"
     }
    ],
    "answer": {
@@ -74,7 +74,7 @@
     "name": "pretaxCost"
    },
    "feedback": {
-    "correct": "Right: `round()` is called like your own functions — arguments in, a result back. 61.5 to 0 decimals is 62.0."
+    "correct": "Right: `round()` is called like your own functions — arguments in, a result back. 61.65 to 0 decimals is 62.0."
    },
    "source": {
     "section": "5.3",
@@ -83,7 +83,7 @@
    "provenance": {
     "generator": "authored",
     "by": "Claude (draft)",
-    "updated": "2026-12-26: revised after Dan's first pass (inputs 4 and $25, second questions, wording)"
+    "updated": "2026-12-27: Dan's review (Q1 wording; inputs 3 and 20.55; Q2 options)"
    }
   }
  ]
