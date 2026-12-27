@@ -67,8 +67,8 @@
      "text": "70.0"
     },
     {
-     "text": "4",
-     "feedback": "4 is the argument sent in. The function multiplies it by 17.50 and returns the result."
+     "text": "70",
+     "feedback": "`17.50` is a float, so `17.50 * numberItems` is a float too: 70.0, not 70."
     },
     {
      "text": "None",
@@ -80,7 +80,7 @@
     "name": "total"
    },
    "feedback": {
-    "correct": "Right: the call sends 4 in, `return` sends 70.0 back, and the assignment stores it in `total`."
+    "correct": "Right: the call sends 4 in, `return` sends 70.0 back, and the assignment stores it in `total` — a float, because 17.50 is."
    },
    "source": {
     "section": "5.1",
@@ -89,7 +89,7 @@
    "provenance": {
     "generator": "authored",
     "by": "Claude (draft)",
-    "updated": "2026-12-26: revised after Dan's first pass (inputs 4 and $25, second questions, wording)"
+    "updated": "2026-12-27: options 70.0 / 70 / None (the float result), per Dan"
    }
   },
   {
@@ -98,7 +98,7 @@
    "before": {
     "line": 6
    },
-   "prompt": "After this statement, will `totalCost` still exist?",
+   "prompt": "After this statement completes executing, will `totalCost` still exist?",
    "options": [
     {
      "text": "Yes",
@@ -121,7 +121,7 @@
    "provenance": {
     "generator": "authored",
     "by": "Claude (draft)",
-    "updated": "2026-12-26: revised after Dan's first pass (inputs 4 and $25, second questions, wording)"
+    "updated": "2026-12-27: prompt wording per Dan"
    }
   }
  ]
