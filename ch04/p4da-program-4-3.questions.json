@@ -70,7 +70,7 @@
     "fixed": 0
    },
    "feedback": {
-    "correct": "Right: `largest` becomes 9.0 when 9 is entered; 3 isn't larger, and 0 ends the loop. Now watch it happen."
+    "correct": "Right: `largest` becomes 9.0 when 9 is entered; 3 isn't larger, and 0 ends the loop."
    },
    "source": {
     "section": "4.2",
