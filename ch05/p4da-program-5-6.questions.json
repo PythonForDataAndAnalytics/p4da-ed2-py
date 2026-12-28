@@ -60,40 +60,39 @@
    }
   },
   {
-   "id": "tax-unpacked",
+   "id": "returns-two",
    "type": "choose",
    "before": {
-    "line": 14
+    "line": 7
    },
-   "prompt": "You entered 4 and 25. What will `tax` be after this statement?",
+   "prompt": "What will this statement send back to line 14?",
    "options": [
     {
-     "text": "7.5"
+     "text": "(100.0, 7.5)"
     },
     {
      "text": "100.0",
-     "feedback": "100.0 is the first result, which goes to `pretax`. The two results go to the two names in order."
+     "feedback": "A return can send back more than one value: this one sends both, `pretaxCost` and then `salesTax`."
     },
     {
-     "text": "(100.0, 7.5)",
-     "feedback": "The two results are unpacked: the first to `pretax`, the second to `tax`."
+     "text": "7.5",
+     "feedback": "Both values go back, not only the last: `pretaxCost` first, then `salesTax`."
     }
    ],
    "answer": {
-    "from_run": "value_of",
-    "name": "tax"
+    "fixed": 0
    },
    "feedback": {
-    "correct": "Right: `return pretaxCost, salesTax` sends two results back, and the assignment unpacks them in order. `tax` gets 7.5."
+    "correct": "Right: `return pretaxCost, salesTax` sends both values back together, in order — line 14 then unpacks them into `pretax` and `tax`."
    },
    "source": {
     "section": "5.3",
-    "misconception": "Returning several results"
+    "misconception": "A function returns only one value"
    },
    "provenance": {
     "generator": "authored",
     "by": "Claude (draft)",
-    "updated": "2026-12-26: revised after Dan's first pass (inputs 4 and $25, second questions, wording)"
+    "updated": "2026-12-27: Dan's review (asked at the return: two values sent back)"
    }
   }
  ]
