@@ -50,9 +50,8 @@
    },
    "reveal": {
     "until": {
-     "after": {
-      "line": 5
-     }
+     "step": 14,
+     "line": 5
     }
    }
   },
