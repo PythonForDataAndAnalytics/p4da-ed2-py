@@ -46,43 +46,57 @@
    "provenance": {
     "generator": "authored",
     "by": "Claude (draft)",
-    "updated": "2026-12-26: revised after Dan's first pass (inputs 4 and $25, second questions, wording)"
+    "updated": "2026-12-27: Dan's review (Q1 reveal through line 5's input; Q2 on the three functions' IPO roles)"
+   },
+   "reveal": {
+    "until": {
+     "after": {
+      "line": 5
+     }
+    }
    }
   },
   {
-   "id": "two-counts",
+   "id": "processing-in-out",
    "type": "choose",
    "before": {
-    "line": 7
+    "line": 23
    },
-   "prompt": "The function's `count` is 4. How will the program's `count` (line 22) get 4?",
+   "prompt": "Lines 22–24 call the program's input, processing and output functions. How does the processing function, `calcTotal`, get its data and send its results?",
    "options": [
     {
-     "text": "Line 22 assigns the returned value"
+     "text": "Parameters in, return out"
     },
     {
-     "text": "It's the same variable",
-     "feedback": "They're two variables: one local to `getSalesInfo`, one in the program. Same name, different places — the value travels by `return`."
+     "text": "input() in, return out",
+     "feedback": "That's `getSalesInfo`, the input step: it asks the user, then returns what it got. `calcTotal` receives its data as arguments in the call."
     },
     {
-     "text": "input() sets both",
-     "feedback": "`input()` sets only the function's `count`. The program's `count` gets its value from the call's result."
+     "text": "Parameters in, print() out",
+     "feedback": "That's `displaySales`, the output step: it receives the results, then prints them. `calcTotal` sends its results back by `return` instead."
     }
    ],
    "answer": {
     "fixed": 0
    },
+   "reveal": {
+    "until": {
+     "after": {
+      "line": 13
+     }
+    }
+   },
    "feedback": {
-    "correct": "Right: the local `count` ends with the call; its value goes back by `return`, and line 22 assigns it to the program's own `count`."
+    "correct": "Right: `calcTotal` is pure calculation. Its data comes in through its parameters and its results go back by `return`, with no `input()` or `print()`. That's the processing step: the input step gets data from the keyboard, and the output step prints."
    },
    "source": {
-    "section": "5.1",
-    "misconception": "A local and a global with the same name are one variable"
+    "section": "5.4",
+    "misconception": "How a function's data comes in and goes out"
    },
    "provenance": {
     "generator": "authored",
     "by": "Claude (draft)",
-    "updated": "2026-12-26: revised after Dan's first pass (inputs 4 and $25, second questions, wording)"
+    "updated": "2026-12-27: Dan's review (Q1 reveal through line 5's input; Q2 on the three functions' IPO roles)"
    }
   }
  ]
