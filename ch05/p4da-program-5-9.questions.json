@@ -56,8 +56,8 @@
      "text": "Nothing: the functions are never called"
     },
     {
-     "text": "Python starts the program by executing main()",
-     "feedback": "Not in Python: it runs a file from the top, and `main` is just a name. Without a call, it never runs."
+     "text": "Pre-tax, tax, and total amounts",
+     "feedback": "That's what `main()` prints when it's called. But Python runs a file from the top, and `main` is just a name: without a call, it never runs."
     },
     {
      "text": "An error",
@@ -77,7 +77,7 @@
    "provenance": {
     "generator": "authored",
     "by": "Claude (draft)",
-    "updated": "2026-12-26: revised after Dan's first pass (inputs 4 and $25, second questions, wording)"
+    "updated": "2026-12-27: Dan's review (Q2's second distractor matches the question)"
    }
   }
  ]
