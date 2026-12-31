@@ -1,0 +1,96 @@
+{
+ "schema": "cim3-questions/1",
+ "program": "ch03/p4da-program-3-10.py",
+ "title": "New or existing customer (and)",
+ "inputs": [
+  {
+   "mode": "required",
+   "value": "e"
+  },
+  {
+   "mode": "required",
+   "value": "500"
+  }
+ ],
+ "questions": [
+  {
+   "id": "and-condition",
+   "type": "choose",
+   "before": {
+    "line": 10
+   },
+   "prompt": "You entered e and 500. Will this whole condition be True or False, and why?",
+   "options": [
+    {
+     "text": "True, because one part is True",
+     "feedback": "`customer == 'e'` is True, but `and` needs **both** parts to be True. `invest >= 1000` is False, so the whole condition is False."
+    },
+    {
+     "text": "False, because one part is False"
+    },
+    {
+     "text": "False, because both parts are False",
+     "feedback": "The whole condition is False, but only one part is: `customer == 'e'` is True, and `invest >= 1000` is False."
+    }
+   ],
+   "answer": {
+    "fixed": 1
+   },
+   "feedback": {
+    "correct": "Right: `and` needs both parts to be True. `customer == 'e'` is True, but `invest >= 1000` is False, so the whole condition is False."
+   },
+   "source": {
+    "section": "3.5",
+    "misconception": "and needs both parts True"
+   },
+   "provenance": {
+    "generator": "authored",
+    "by": "Claude (draft)",
+    "updated": "2026-12-31: chapter 3 review"
+   },
+   "reveal": {
+    "until": {
+     "after": {
+      "line": 10
+     }
+    }
+   }
+  },
+  {
+   "id": "new-customer-rate",
+   "type": "choose",
+   "before": {
+    "line": 12
+   },
+   "prompt": "Suppose you had entered n (new) and 500 instead. What rate would this customer get?",
+   "options": [
+    {
+     "text": "3.0",
+     "feedback": "3.0 needs both parts of the `elif` condition: `invest < 1000` would be True, but `customer == 'e'` would be False."
+    },
+    {
+     "text": "3.25",
+     "feedback": "3.25 needs an existing customer *and* an investment of 1000 or more. Here both parts would be False."
+    },
+    {
+     "text": "3.5"
+    }
+   ],
+   "answer": {
+    "fixed": 2
+   },
+   "feedback": {
+    "correct": "Right: with n, `customer == 'e'` is False in both conditions, so neither can be True. The `else` block runs: 3.5, whatever the investment."
+   },
+   "source": {
+    "section": "3.5",
+    "misconception": "and needs both parts True; else is every other case"
+   },
+   "provenance": {
+    "generator": "authored",
+    "by": "Claude (draft)",
+    "updated": "2026-12-31: chapter 3 review"
+   }
+  }
+ ]
+}
