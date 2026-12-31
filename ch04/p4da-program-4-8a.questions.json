@@ -4,30 +4,6 @@
  "title": "Changing i inside a for loop",
  "questions": [
   {
-   "id": "after-change",
-   "type": "click_statement",
-   "after": {
-    "line": 7
-   },
-   "prompt": "`i` was just changed to 11. Click the statement that runs next.",
-   "answer": {
-    "from_run": "next_statement"
-   },
-   "feedback": {
-    "correct": "Right: the body is over, so the `for` statement runs next -- and it assigns `i` the next value from `range()`.",
-    "default": "After the body's last statement, the `for` statement (line 5) runs again, to give `i` its next value."
-   },
-   "source": {
-    "section": "4.3",
-    "misconception": "Changing the loop variable in a for loop's body"
-   },
-   "provenance": {
-    "generator": "authored",
-    "by": "Claude (draft)",
-    "updated": "2026-12-25: chapter 4 banks (edition 2)"
-   }
-  },
-  {
    "id": "i-next-pass",
    "type": "choose",
    "before": {

@@ -64,36 +64,6 @@
       }
     },
     {
-      "id": "rows-10",
-      "kind": "modify-change",
-      "guidance": "explicit",
-      "prompt": "Change the program so the table has 10 rows.",
-      "controls": [
-        {
-          "id": "n",
-          "control": "fill",
-          "anchor": {
-            "line": 2,
-            "text": "5"
-          },
-          "answers": [
-            "10"
-          ]
-        }
-      ],
-      "feedback": {
-        "correct": "Right: **n** is the number of rows, and `range(1, n+1)` goes from 1 to n.",
-        "default": "`range(1, n+1)` stops just before n+1 -- so **n** decides the last row."
-      },
-      "check": {
-        "key": true,
-        "run": "output"
-      },
-      "provenance": {
-        "updated": "2026-12-25: chapter 4 (edition 2) -- revised"
-      }
-    },
-    {
       "id": "count-down",
       "kind": "modify-change",
       "guidance": "explicit",
