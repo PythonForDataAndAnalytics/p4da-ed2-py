@@ -51,19 +51,23 @@
             "text": "<="
           },
           "options": [
+            "==",
+            "!=",
+            ">",
             "<",
-            "<=",
-            "=="
+            ">=",
+            "<="
           ],
-          "answer": 0
+          "answer": 3
         }
       ],
       "feedback": {
-        "correct": "Right: with `<`, the loop stops before i reaches n.",
-        "default": "`<=` includes n; `==` would stop at once (1 isn't 5)."
+        "correct": "Right: the loop now ends when `i` reaches n. Both `<` and `!=` do that here. `<` is the usual choice, because it would also stop if `i` ever skipped past n.",
+        "default": "The loop repeats while its condition is True. `<=` lets `i` equal n, so n is included. With `==`, `>` or `>=`, the condition is False the first time (`i` is 1 and n is 5), so the body never runs."
       },
       "check": {
-        "key": true
+        "key": true,
+        "run": "output"
       },
       "source": {
         "section": "4.2",
