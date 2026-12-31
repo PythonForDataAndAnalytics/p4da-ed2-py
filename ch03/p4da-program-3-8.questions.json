@@ -116,7 +116,7 @@
    "id": "add-middle-rate",
    "kind": "modify-change",
    "guidance": "explicit",
-   "prompt": "Add a new rate. Rates: 10000 or more → 3.5%; 5000 or more → 3.4%; 1000 or more → 3.25%; less → 3.0%. Insert the lines for 5000 or more where they belong.",
+   "prompt": "Assume we want to add a new investment minimum of $5,000 and a corresponding rate of 3.4%, as follows:\n\n| Investment | Rate |\n|---|---|\n| $10,000 or more | 3.5% |\n| **$5,000 – $9,999.99** | **3.4% (new)** |\n| $1,000 – $4,999.99 | 3.25% |\n| Less than $1,000 | 3.0% |\n\nAdd lines to the program to cover this new investment minimum and its rate.",
    "lines": {
     "from": 7,
     "to": 12,
@@ -152,7 +152,7 @@
    "provenance": {
     "generator": "authored",
     "by": "Claude (draft)",
-    "updated": "2026-12-26: added (insert lines; check with 6000, build 942)"
+    "updated": "2026-12-31: table of rates (build 959)"
    }
   }
  ]
