@@ -4,31 +4,6 @@
   "title": "Squares and cubes (while)",
   "questions": [
     {
-      "id": "cond-false",
-      "type": "click_statement",
-      "after": {
-        "line": 8
-      },
-      "occurrence": 6,
-      "prompt": "The condition is checked a 6th time: `i` is now 6. Click the statement that runs next.",
-      "answer": {
-        "from_run": "next_statement"
-      },
-      "feedback": {
-        "correct": "Right: `6 <= 5` is False, so the loop is over -- the program goes on after the loop, at line 15.",
-        "default": "When the condition is False, the body is skipped and the program goes on after the loop: line 15."
-      },
-      "source": {
-        "section": "4.2",
-        "misconception": "The loop ends when the condition is False"
-      },
-      "provenance": {
-        "generator": "authored",
-        "by": "Claude (draft)",
-        "updated": "2026-12-25: chapter 4 banks (edition 2)"
-      }
-    },
-    {
       "id": "up-to-10",
       "kind": "modify-change",
       "guidance": "explicit",
@@ -59,7 +34,7 @@
         "misconception": "The four parts of a while loop"
       },
       "provenance": {
-        "updated": "2026-12-25: chapter 4 (edition 2) -- revised"
+        "updated": "2026-12-31: chapter 4 review"
       }
     },
     {
@@ -95,14 +70,13 @@
         "misconception": "The four parts of a while loop"
       },
       "provenance": {
-        "updated": "2026-12-25: chapter 4 (edition 2) -- revised"
+        "updated": "2026-12-31: chapter 4 review"
       }
     },
     {
       "id": "fourth-power",
       "kind": "modify-change",
       "guidance": "explicit",
-      "starts_from": "up-to-10",
       "prompt": "Change the loop body: add a column for the 4th power.",
       "controls": [
         {
@@ -131,40 +105,7 @@
         "misconception": "The four parts of a while loop"
       },
       "provenance": {
-        "updated": "2026-12-25: chapter 4 (edition 2) -- revised"
-      }
-    },
-    {
-      "id": "plus-equals",
-      "kind": "modify-change",
-      "guidance": "hidden",
-      "prompt": "Write the update another way, using +=.",
-      "controls": [
-        {
-          "id": "inc",
-          "control": "fill",
-          "anchor": {
-            "line": 13,
-            "text": "i = i + 1"
-          },
-          "answers": [
-            "i += 1"
-          ]
-        }
-      ],
-      "feedback": {
-        "correct": "Right: `i += 1` adds 1 to i, the same as `i = i + 1`.",
-        "default": "`+=` adds to a variable in place: `i += 1`."
-      },
-      "check": {
-        "key": true
-      },
-      "source": {
-        "section": "4.2",
-        "misconception": "The four parts of a while loop"
-      },
-      "provenance": {
-        "updated": "2026-12-25: chapter 4 (edition 2) -- revised"
+        "updated": "2026-12-31: chapter 4 review"
       }
     }
   ]
