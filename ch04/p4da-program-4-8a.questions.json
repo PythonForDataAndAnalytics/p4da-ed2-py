@@ -10,7 +10,7 @@
     "line": 5
    },
    "occurrence": 2,
-   "prompt": "The body just changed `i` to 11. What will `i` be after this statement?",
+   "prompt": "The body just changed `i` to 11. What will `i` be after the `for` statement runs again?",
    "options": [
     {
      "text": "2"
