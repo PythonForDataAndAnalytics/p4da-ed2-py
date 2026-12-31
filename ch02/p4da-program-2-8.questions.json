@@ -1,98 +1,102 @@
 {
-  "schema": "cim3-questions/1",
-  "program": "ch02/p4da-program-2-8.py",
-  "title": "Economic order quantity",
-  "inputs": [
+ "schema": "cim3-questions/1",
+ "program": "ch02/p4da-program-2-8.py",
+ "title": "Economic order quantity",
+ "inputs": [
+  {
+   "mode": "required",
+   "value": "1000"
+  },
+  {
+   "mode": "required",
+   "value": "50"
+  },
+  {
+   "mode": "required",
+   "value": "4"
+  }
+ ],
+ "questions": [
+  {
+   "id": "rounded",
+   "type": "choose",
+   "before": {
+    "line": 12
+   },
+   "prompt": "`eoq` is 158.11388300841898. What will this statement print?",
+   "options": [
     {
-      "mode": "required",
-      "value": "1000"
+     "text": "Economic Order Quantity: 158"
     },
     {
-      "mode": "required",
-      "value": "50"
+     "text": "Economic Order Quantity: 158.11388300841898",
+     "feedback": "`round(eoq)` rounds before printing."
     },
     {
-      "mode": "required",
-      "value": "4"
+     "text": "Economic Order Quantity: 158.0",
+     "feedback": "With no second argument, `round()` returns a whole number (an `int`): 158, not 158.0."
     }
-  ],
-  "questions": [
+   ],
+   "answer": {
+    "from_run": "console_line"
+   },
+   "feedback": {
+    "correct": "Right: `round()` with one argument gives an `int`, so it prints 158."
+   },
+   "source": {
+    "section": "2.6",
+    "misconception": "round(x) returns an int"
+   },
+   "provenance": {
+    "generator": "authored",
+    "by": "Claude (draft)",
+    "updated": "2026-12-24: chapter 2 banks (edition 2)"
+   }
+  },
+  {
+   "id": "zero-holding",
+   "before": {
+    "line": 9
+   },
+   "ask": {
+    "step": 49,
+    "line": 12
+   },
+   "type": "choose",
+   "prompt": "Suppose the holding cost entered were 0. What would happen?",
+   "options": [
     {
-      "id": "rounded",
-      "type": "choose",
-      "before": {
-        "line": 12
-      },
-      "prompt": "`eoq` is 158.11388300841898. What will this statement print?",
-      "options": [
-        {
-          "text": "Economic Order Quantity: 158"
-        },
-        {
-          "text": "Economic Order Quantity: 158.11388300841898",
-          "feedback": "`round(eoq)` rounds before printing."
-        },
-        {
-          "text": "Economic Order Quantity: 158.0",
-          "feedback": "With no second argument, `round()` returns a whole number (an `int`): 158, not 158.0."
-        }
-      ],
-      "answer": {
-        "from_run": "console_line"
-      },
-      "feedback": {
-        "correct": "Right: `round()` with one argument gives an `int`, so it prints 158."
-      },
-      "source": {
-        "section": "2.6",
-        "misconception": "round(x) returns an int"
-      },
-      "provenance": {
-        "generator": "authored",
-        "by": "Claude (draft)",
-        "updated": "2026-12-24: chapter 2 banks (edition 2)"
-      }
+     "text": "An error: division by zero"
     },
     {
-      "id": "zero-holding",
-      "type": "choose",
-      "after": {
-        "line": 12
-      },
-      "prompt": "Suppose the holding cost entered were 0. What would happen?",
-      "options": [
-        {
-          "text": "An error: division by zero"
-        },
-        {
-          "text": "Economic Order Quantity: 0",
-          "feedback": "Dividing by 0 doesn't give 0. Python can't divide by zero at all, so it stops with an error."
-        },
-        {
-          "text": "Economic Order Quantity: inf",
-          "feedback": "Python doesn't give infinity here: dividing a float by 0 stops the program with an error."
-        },
-        {
-          "text": "A very large number",
-          "feedback": "Python can't divide by zero, so there's no number at all: the program stops with an error."
-        }
-      ],
-      "answer": {
-        "fixed": 0
-      },
-      "feedback": {
-        "correct": "Right: line 9 divides by `holdingCost`, and Python stops with `ZeroDivisionError: float division by zero` (a spreadsheet would show #DIV/0!). Try it: turn Questions off, run the program with a holding cost of 0, and click the ⓘ after the error.",
-        "default": "Line 9 divides by `holdingCost`, and Python can't divide by zero: it stops with `ZeroDivisionError` (a spreadsheet would show #DIV/0!). Try it: turn Questions off, run the program with a holding cost of 0, and click the ⓘ after the error."
-      },
-      "source": {
-        "section": "2.5",
-        "misconception": "Division by zero stops the program"
-      },
-      "provenance": {
-        "generator": "authored",
-        "by": "Claude (draft)",
-        "updated": "2026-12-24: Dan's chapter 2 review"
-      }
+     "text": "Economic Order Quantity: 0",
+     "feedback": "Dividing by 0 doesn't give 0. Python can't divide by zero at all, so it stops with an error."
+    },
+    {
+     "text": "Economic Order Quantity: inf",
+     "feedback": "Python doesn't give infinity here: dividing a float by 0 stops the program with an error."
+    },
+    {
+     "text": "A very large number",
+     "feedback": "Python can't divide by zero, so there's no number at all: the program stops with an error."
     }
-  ]
+   ],
+   "answer": {
+    "fixed": 0
+   },
+   "feedback": {
+    "correct": "Right: line 9 divides by `holdingCost`, and Python stops with `ZeroDivisionError: float division by zero` (a spreadsheet would show #DIV/0!). Try it: turn Questions off, run the program with a holding cost of 0, and click the ⓘ after the error.",
+    "default": "Line 9 divides by `holdingCost`, and Python can't divide by zero: it stops with `ZeroDivisionError` (a spreadsheet would show #DIV/0!). Try it: turn Questions off, run the program with a holding cost of 0, and click the ⓘ after the error."
+   },
+   "source": {
+    "section": "2.5",
+    "misconception": "Division by zero stops the program"
+   },
+   "provenance": {
+    "generator": "authored",
+    "by": "Claude (draft)",
+    "updated": "2026-12-24: Dan's chapter 2 review"
+   }
+  }
+ ]
 }
