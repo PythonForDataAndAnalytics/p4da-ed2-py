@@ -1,0 +1,51 @@
+{
+ "schema": "cim3-questions/1",
+ "program": "ch04/p4da-program-4-1a.py",
+ "title": "Squares and cubes (put the while loop in order)",
+ "questions": [
+  {
+   "id": "reorder-loop",
+   "kind": "modify-fix",
+   "prompt": "The comments are in place. Put each statement under the right comment, in the right order, so the program gives the sample run.",
+   "start": {
+    "order": [
+     3,
+     13,
+     10,
+     6,
+     7,
+     5,
+     9,
+     8,
+     11,
+     12,
+     4
+    ],
+    "fixed": [
+     3,
+     7,
+     12
+    ]
+   },
+   "tries": 2,
+   "sample": true,
+   "feedback": {
+    "correct": "Right: `i` and `n` get their starting values before the loop. The condition comes next, then the indented body, which prints a row and then updates `i`.",
+    "default": "`i` and `n` need their values before the condition can use them. The body is the two indented lines under `while`: print the row first, then update `i` -- updating first would start the table at 2 and end it at 6."
+   },
+   "check": {
+    "key": true,
+    "run": "output"
+   },
+   "source": {
+    "section": "4.2",
+    "misconception": "The four parts of a while loop"
+   },
+   "provenance": {
+    "generator": "authored",
+    "by": "Claude (draft)",
+    "updated": "2026-12-31: chapter 4 review"
+   }
+  }
+ ]
+}
