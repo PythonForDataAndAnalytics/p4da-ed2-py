@@ -45,6 +45,7 @@
     "key": true,
     "run": "output"
    },
+   "sample": true,
    "feedback": {
     "correct": "Right: arguments go to parameters by position, so the call's order must match `numberItems, unitCost, taxRate`.",
     "default": "Python matches arguments to parameters by position: `.075`, second, went to `unitCost`, and `cost`, third, went to `taxRate`. The call needs `count, cost, .075`."
@@ -56,44 +57,88 @@
    "provenance": {
     "generator": "authored",
     "by": "Claude (draft)",
-    "updated": "2026-12-26: revised after Dan's first pass (inputs 4 and $25, second questions, wording)"
+    "updated": "2027-01-01: chapter 5 review"
    }
   },
   {
-   "id": "total-after",
-   "type": "choose",
+   "id": "creates-pretax",
+   "type": "click_statement",
    "before": {
     "line": 12
    },
-   "prompt": "You entered 4 and 25. What will `total` be after this statement?",
-   "options": [
-    {
-     "text": "107.5"
-    },
-    {
-     "text": "100.0",
-     "feedback": "100.0 is the pre-tax cost. The function adds 7.5% tax before it returns."
-    },
-    {
-     "text": "7.5",
-     "feedback": "7.5 is the tax alone. The function returns the cost after tax: `pretaxCost * (1 + taxRate)`."
+   "ask": {
+    "step": 32,
+    "line": 12
+   },
+   "reveal": {
+    "until": {
+     "step": 36,
+     "line": 3
     }
-   ],
+   },
+   "prompt": "Click the statement that creates the local variable `pretaxCost`.",
    "answer": {
-    "from_run": "value_of",
-    "name": "total"
+    "fixed": {
+     "line": 3
+    }
    },
    "feedback": {
-    "correct": "Right: 4 × 25.0 = 100.0, times 1.075 is 107.5 — returned to the call and stored in `total`."
+    "correct": "Right: the assignment in line 3 creates `pretaxCost`. Line 4 only uses its value.",
+    "default": "A variable is created when it's first assigned a value: `pretaxCost = …` in line 3. Line 4 uses its value."
    },
    "source": {
-    "section": "5.2",
-    "misconception": "What a call returns"
+    "section": "5.3"
    },
    "provenance": {
     "generator": "authored",
     "by": "Claude (draft)",
-    "updated": "2026-12-26: revised after Dan's first pass (inputs 4 and $25, second questions, wording)"
+    "updated": "2027-01-01: chapter 5 review"
+   }
+  },
+  {
+   "id": "locals-gone",
+   "type": "choose",
+   "before": {
+    "line": 5
+   },
+   "reveal": {
+    "until": {
+     "step": 50,
+     "line": 12
+    }
+   },
+   "prompt": "After the function returns, which of its local variables will still exist?",
+   "options": [
+    {
+     "text": "pretaxCost",
+     "feedback": "`pretaxCost` is discarded when the function returns, like every other local variable."
+    },
+    {
+     "text": "aftertaxCost",
+     "feedback": "The function returns the value of `aftertaxCost`, not the variable. The value goes to `total`, and `aftertaxCost` is discarded."
+    },
+    {
+     "text": "Both",
+     "feedback": "Local variables are discarded when the function returns. Only the returned value lives on, in `total`."
+    },
+    {
+     "text": "Neither"
+    }
+   ],
+   "answer": {
+    "fixed": 3
+   },
+   "feedback": {
+    "correct": "Right: both are local, so they exist only while the function runs. Only the returned value lives on, in `total`."
+   },
+   "source": {
+    "section": "5.3",
+    "misconception": "A returned variable still exists after the function returns"
+   },
+   "provenance": {
+    "generator": "authored",
+    "by": "Claude (draft)",
+    "updated": "2027-01-01: chapter 5 review"
    }
   }
  ]
