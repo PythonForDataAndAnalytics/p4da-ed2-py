@@ -41,6 +41,7 @@
     "key": true,
     "run": "output"
    },
+   "sample": true,
    "feedback": {
     "correct": "Right: `return` sends the value back to the call, where `total = calcTotal(count)` assigns it. `print()` only displays it.",
     "default": "`print()` displays a value but doesn't return it, and a function with no `return` returns `None`. `return totalCost` sends the value back to the call."
@@ -52,76 +53,7 @@
    "provenance": {
     "generator": "authored",
     "by": "Claude (draft)",
-    "updated": "2026-12-26: revised after Dan's first pass (inputs 4 and $25, second questions, wording)"
-   }
-  },
-  {
-   "id": "total-after",
-   "type": "choose",
-   "before": {
-    "line": 12
-   },
-   "prompt": "You entered 4. What will `total` be after this statement?",
-   "options": [
-    {
-     "text": "70.0"
-    },
-    {
-     "text": "70",
-     "feedback": "`17.50` is a float, so `17.50 * numberItems` is a float too: 70.0, not 70."
-    },
-    {
-     "text": "None",
-     "feedback": "`None` would mean the function returned nothing. It returns `totalCost`, so the call returns 70.0."
-    }
-   ],
-   "answer": {
-    "from_run": "value_of",
-    "name": "total"
-   },
-   "feedback": {
-    "correct": "Right: the call sends 4 in, `return` sends 70.0 back, and the assignment stores it in `total` — a float, because 17.50 is."
-   },
-   "source": {
-    "section": "5.1",
-    "misconception": "What a call returns"
-   },
-   "provenance": {
-    "generator": "authored",
-    "by": "Claude (draft)",
-    "updated": "2026-12-27: options 70.0 / 70 / None (the float result), per Dan"
-   }
-  },
-  {
-   "id": "local-gone",
-   "type": "choose",
-   "before": {
-    "line": 6
-   },
-   "prompt": "After this statement completes executing, will `totalCost` still exist?",
-   "options": [
-    {
-     "text": "Yes",
-     "feedback": "When a function's execution ends, its local variables are discarded — only the function's return value may live on, in this case in the variable `total`."
-    },
-    {
-     "text": "No"
-    }
-   ],
-   "answer": {
-    "fixed": 1
-   },
-   "feedback": {
-    "correct": "Right: `totalCost` is local. It exists only while the function runs — when the function returns, its scope leaves Names."
-   },
-   "source": {
-    "section": "5.1",
-    "misconception": "Local variables outlive the call"
-   },
-   "provenance": {
-    "generator": "authored",
-    "by": "Claude (draft)",
-    "updated": "2026-12-27: prompt wording per Dan"
+    "updated": "2027-01-01: chapter 5 review"
    }
   }
  ]
