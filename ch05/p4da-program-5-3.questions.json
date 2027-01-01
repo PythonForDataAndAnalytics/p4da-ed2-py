@@ -22,11 +22,11 @@
    "prompt": "Which function parameter will be set to `cost`'s value?",
    "options": [
     {
-     "text": "unitCost"
-    },
-    {
      "text": "numberItems",
      "feedback": "Arguments go to parameters by position: the first argument, `count`, goes to `numberItems`; the second, `cost`, to `unitCost`."
+    },
+    {
+     "text": "unitCost"
     },
     {
      "text": "totalCost",
@@ -34,7 +34,7 @@
     }
    ],
    "answer": {
-    "fixed": 0
+    "fixed": 1
    },
    "feedback": {
     "correct": "Right: by position — `count` → `numberItems`, `cost` → `unitCost`."
@@ -46,7 +46,7 @@
    "provenance": {
     "generator": "authored",
     "by": "Claude (draft)",
-    "updated": "2026-12-27: prompt and third option (totalCost) per Dan"
+    "updated": "2027-01-01: chapter 5 review"
    }
   },
   {
@@ -55,22 +55,28 @@
    "before": {
     "line": 6
    },
+   "reveal": {
+    "until": {
+     "step": 41,
+     "line": 6
+    }
+   },
    "prompt": "When this statement returns `totalCost`, which variable will receive its value?",
    "options": [
     {
-     "text": "total"
+     "text": "count",
+     "feedback": "`count` was sent in. The returned value goes to the variable the call is assigned to, `total`."
     },
     {
      "text": "totalCost",
      "feedback": "`totalCost` is the function's own variable, and it ends with the call. Its value goes back to the call in line 13, which assigns it to `total`."
     },
     {
-     "text": "count",
-     "feedback": "`count` was sent in. The returned value goes to the variable the call is assigned to, `total`."
+     "text": "total"
     }
    ],
    "answer": {
-    "fixed": 0
+    "fixed": 2
    },
    "feedback": {
     "correct": "Right: `return` sends the value back to the call, and line 13 assigns it to `total`."
@@ -82,7 +88,49 @@
    "provenance": {
     "generator": "authored",
     "by": "Claude (draft)",
-    "updated": "2026-12-26: revised after Dan's first pass (inputs 4 and $25, second questions, wording)"
+    "updated": "2027-01-01: chapter 5 review"
+   }
+  },
+  {
+   "id": "local-gone",
+   "type": "choose",
+   "before": {
+    "line": 6
+   },
+   "ask": {
+    "step": 41,
+    "line": 6
+   },
+   "reveal": {
+    "until": {
+     "step": 43,
+     "line": 13
+    }
+   },
+   "prompt": "After the function returns, will `totalCost` still exist?",
+   "options": [
+    {
+     "text": "Yes",
+     "feedback": "When a function's execution ends, its local variables are discarded — only the function's return value may live on, in this case in the variable `total`."
+    },
+    {
+     "text": "No"
+    }
+   ],
+   "answer": {
+    "fixed": 1
+   },
+   "feedback": {
+    "correct": "Right: `totalCost` is local. It exists only while the function runs — when the function returns, its scope leaves Names."
+   },
+   "source": {
+    "section": "5.2",
+    "misconception": "A function's variables stay after it returns"
+   },
+   "provenance": {
+    "generator": "authored",
+    "by": "Claude (draft)",
+    "updated": "2027-01-01: chapter 5 review (moved from 5-2)"
    }
   }
  ]
