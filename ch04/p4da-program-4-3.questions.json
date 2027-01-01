@@ -47,39 +47,38 @@
    }
   },
   {
-   "id": "largest-predicted",
-   "type": "choose",
-   "before": {
-    "line": 4
+   "id": "back-to-condition",
+   "type": "click_statement",
+   "after": {
+    "line": 11
    },
-   "prompt": "Before it runs: you'll enter 5, 9, 3 and then 0. What will the program print as the largest value?",
-   "options": [
-    {
-     "text": "9.0"
-    },
-    {
-     "text": "3.0",
-     "feedback": "3 is the last number entered before 0, but `largest` only changes when a value is larger than it -- and 3 isn't larger than 9."
-    },
-    {
-     "text": "0.0",
-     "feedback": "0 ends the loop: `while value != 0` is tested first, so 0 never reaches the comparison."
-    }
-   ],
+   "occurrence": 3,
+   "ask": {
+    "step": 97,
+    "line": 11
+   },
+   "prompt": "You just entered 0. Click the statement that will run after this one finishes.",
    "answer": {
-    "fixed": 0
+    "from_run": "next_statement"
    },
    "feedback": {
-    "correct": "Right: `largest` becomes 9.0 when 9 is entered; 3 isn't larger, and 0 ends the loop."
+    "correct": "Right: this is the last statement in the loop body, so flow goes back to the `while` condition on line 6. Only there does Python find out that the loop is over.",
+    "default": "This is the last statement in the loop body, so flow goes back to the `while` condition on line 6. Entering 0 doesn't end the loop by itself: the condition has to be checked first."
+   },
+   "reveal": {
+    "until": {
+     "step": 102,
+     "line": 6
+    }
    },
    "source": {
     "section": "4.2",
-    "misconception": "Tracking a largest value in a loop"
+    "misconception": "The while Flow Cycle"
    },
    "provenance": {
     "generator": "authored",
-    "by": "Claude (draft)",
-    "updated": "2026-12-26: a prediction before the run (Names showed the answer at the end)"
+    "by": "Dan and Claude",
+    "updated": "2027-01-01: chapter 4 review"
    }
   }
  ]
