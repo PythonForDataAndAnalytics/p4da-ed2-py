@@ -19,6 +19,12 @@
    "before": {
     "line": 13
    },
+   "reveal": {
+    "until": {
+     "step": 30,
+     "line": 13
+    }
+   },
    "prompt": "Which function parameter will be set to `cost`'s value?",
    "options": [
     {
@@ -50,6 +56,41 @@
    }
   },
   {
+   "id": "processing",
+   "type": "click_statement",
+   "before": {
+    "line": 13
+   },
+   "ask": {
+    "step": 30,
+    "line": 13
+   },
+   "reveal": {
+    "until": {
+     "step": 35,
+     "line": 5
+    }
+   },
+   "prompt": "`calcTotal()` receives its inputs in its parameters (line 4) and returns its output (line 6). Click the statement that does the function's processing.",
+   "answer": {
+    "fixed": {
+     "line": 5
+    }
+   },
+   "feedback": {
+    "correct": "Right: line 5 calculates `totalCost` from the two parameters. Input, processing, output: a function can have all three, just as a program does.",
+    "default": "Processing is the work that turns the inputs into the output: line 5 calculates `totalCost` from the two parameters. Line 13 is the program's processing step: it calls the function."
+   },
+   "source": {
+    "section": "5.2"
+   },
+   "provenance": {
+    "generator": "authored",
+    "by": "Claude (draft)",
+    "updated": "2027-01-01: chapter 5 review"
+   }
+  },
+  {
    "id": "returns-to",
    "type": "choose",
    "before": {
@@ -57,8 +98,8 @@
    },
    "reveal": {
     "until": {
-     "step": 41,
-     "line": 6
+     "step": 43,
+     "line": 13
     }
    },
    "prompt": "When this statement returns `totalCost`, which variable will receive its value?",
@@ -89,48 +130,6 @@
     "generator": "authored",
     "by": "Claude (draft)",
     "updated": "2027-01-01: chapter 5 review"
-   }
-  },
-  {
-   "id": "local-gone",
-   "type": "choose",
-   "before": {
-    "line": 6
-   },
-   "ask": {
-    "step": 41,
-    "line": 6
-   },
-   "reveal": {
-    "until": {
-     "step": 43,
-     "line": 13
-    }
-   },
-   "prompt": "After the function returns, will `totalCost` still exist?",
-   "options": [
-    {
-     "text": "Yes",
-     "feedback": "When a function's execution ends, its local variables are discarded — only the function's return value may live on, in this case in the variable `total`."
-    },
-    {
-     "text": "No"
-    }
-   ],
-   "answer": {
-    "fixed": 1
-   },
-   "feedback": {
-    "correct": "Right: `totalCost` is local. It exists only while the function runs — when the function returns, its scope leaves Names."
-   },
-   "source": {
-    "section": "5.2",
-    "misconception": "A function's variables stay after it returns"
-   },
-   "provenance": {
-    "generator": "authored",
-    "by": "Claude (draft)",
-    "updated": "2027-01-01: chapter 5 review (moved from 5-2)"
    }
   }
  ]
