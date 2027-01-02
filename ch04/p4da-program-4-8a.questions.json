@@ -16,12 +16,12 @@
      "text": "2"
     },
     {
-     "text": "12",
-     "feedback": "`for` doesn't add 1 to `i` -- it assigns `i` the next value from `range()`, which is 2."
-    },
-    {
      "text": "11",
      "feedback": "Names shows 11 now, but the change in the body doesn't carry over: `for` assigns `i` the next value from `range()`."
+    },
+    {
+     "text": "12",
+     "feedback": "`for` doesn't add 1 to `i` -- it assigns `i` the next value from `range()`, which is 2."
     }
    ],
    "answer": {
@@ -38,7 +38,7 @@
    "provenance": {
     "generator": "authored",
     "by": "Claude (draft)",
-    "updated": "2026-12-26: asked before the for statement runs again (Names showed the answer)"
+    "updated": "2027-01-02: choices reordered"
    }
   },
   {

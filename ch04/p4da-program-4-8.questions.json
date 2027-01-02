@@ -12,19 +12,19 @@
       "prompt": "What is the last value `range(1, n+1)` will give `i`?",
       "options": [
         {
+          "text": "4",
+          "feedback": "n is 5, so the stop value is 6: `range(1, 6)` gives 1 through 5."
+        },
+        {
           "text": "5"
         },
         {
           "text": "6",
           "feedback": "`range()` stops just before its stop value: `range(1, 6)` gives 1, 2, 3, 4, 5."
-        },
-        {
-          "text": "4",
-          "feedback": "n is 5, so the stop value is 6: `range(1, 6)` gives 1 through 5."
         }
       ],
       "answer": {
-        "fixed": 0
+        "fixed": 1
       },
       "feedback": {
         "correct": "Right: `range(1, 6)` stops just before 6 -- its last value is 5."
@@ -36,7 +36,7 @@
       "provenance": {
         "generator": "authored",
         "by": "Claude (draft)",
-        "updated": "2026-12-25: chapter 4 banks (edition 2)"
+        "updated": "2027-01-02: choices reordered"
       }
     },
     {
