@@ -45,6 +45,7 @@
     "key": true,
     "run": "output"
    },
+   "sample": true,
    "feedback": {
     "correct": "Right: results are unpacked by position — the first result to the first name, the second to the second.",
     "default": "`return pretaxCost, salesTax` sends the pre-tax cost first, so the first name on the left receives it: `pretax, tax = …`."
@@ -56,43 +57,7 @@
    "provenance": {
     "generator": "authored",
     "by": "Claude (draft)",
-    "updated": "2026-12-26: revised after Dan's first pass (inputs 4 and $25, second questions, wording)"
-   }
-  },
-  {
-   "id": "returns-two",
-   "type": "choose",
-   "before": {
-    "line": 7
-   },
-   "prompt": "What will this statement send back to line 14?",
-   "options": [
-    {
-     "text": "(100.0, 7.5)"
-    },
-    {
-     "text": "100.0",
-     "feedback": "A return can send back more than one value: this one sends both, `pretaxCost` and then `salesTax`."
-    },
-    {
-     "text": "7.5",
-     "feedback": "Both values go back, not only the last: `pretaxCost` first, then `salesTax`."
-    }
-   ],
-   "answer": {
-    "fixed": 0
-   },
-   "feedback": {
-    "correct": "Right: `return pretaxCost, salesTax` sends both values back together, in order — line 14 then unpacks them into `pretax` and `tax`."
-   },
-   "source": {
-    "section": "5.3",
-    "misconception": "A function returns only one value"
-   },
-   "provenance": {
-    "generator": "authored",
-    "by": "Claude (draft)",
-    "updated": "2026-12-27: Dan's review (asked at the return: two values sent back)"
+    "updated": "2027-01-01: chapter 5 review"
    }
   }
  ]
