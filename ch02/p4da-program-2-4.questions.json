@@ -19,19 +19,19 @@
    "prompt": "What type of value will `name` hold after this statement?",
    "options": [
     {
+     "text": "int",
+     "feedback": "`input()` always returns text, whatever is typed."
+    },
+    {
      "text": "str"
     },
     {
      "text": "name",
      "feedback": "`name` is the variable. The question is what type of value it holds."
-    },
-    {
-     "text": "int",
-     "feedback": "`input()` always returns text, whatever is typed."
     }
    ],
    "answer": {
-    "fixed": 0
+    "fixed": 1
    },
    "feedback": {
     "correct": "Right: `input()` always returns text, a `str`, whatever the user types."
@@ -43,7 +43,7 @@
    "provenance": {
     "generator": "authored",
     "by": "Claude (draft)",
-    "updated": "2026-12-27: reveal through its own statement (build 955)"
+    "updated": "2027-01-02: choices reordered"
    },
    "reveal": {
     "until": {

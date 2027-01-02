@@ -22,19 +22,19 @@
    "prompt": "You entered 12. What type of value will `value1` hold after this statement?",
    "options": [
     {
-     "text": "str"
+     "text": "int",
+     "feedback": "12 looks like a whole number, but `input()` returns the text `'12'`, a `str`."
     },
     {
      "text": "float",
      "feedback": "There's no `float()` here. `input()` alone always returns text: a `str`."
     },
     {
-     "text": "int",
-     "feedback": "12 looks like a whole number, but `input()` returns the text `'12'`, a `str`."
+     "text": "str"
     }
    ],
    "answer": {
-    "fixed": 0
+    "fixed": 2
    },
    "feedback": {
     "correct": "Right: `input()` always returns text, so `value1` is the string `'12'`."
@@ -46,7 +46,7 @@
    "provenance": {
     "generator": "authored",
     "by": "Claude (draft)",
-    "updated": "2026-12-27: reveal through its own statement (build 955)"
+    "updated": "2027-01-02: choices reordered"
    },
    "reveal": {
     "until": {
@@ -65,15 +65,15 @@
    "prompt": "You entered 12 and 30. What will `total` be after this statement?",
    "options": [
     {
-     "text": "'1230'"
+     "text": "42",
+     "feedback": "That needs numbers. Here `value1` and `value2` are both text: `'12'` and `'30'`."
     },
     {
      "text": "42.0",
      "feedback": "That needs numbers. Here `value1` and `value2` are both text: `'12'` and `'30'`."
     },
     {
-     "text": "42",
-     "feedback": "That needs numbers. Here `value1` and `value2` are both text: `'12'` and `'30'`."
+     "text": "'1230'"
     },
     {
      "text": "An error",
@@ -94,7 +94,7 @@
    "provenance": {
     "generator": "authored",
     "by": "Claude (draft)",
-    "updated": "2026-12-24: chapter 2 banks (edition 2)"
+    "updated": "2027-01-02: choices reordered"
    }
   },
   {

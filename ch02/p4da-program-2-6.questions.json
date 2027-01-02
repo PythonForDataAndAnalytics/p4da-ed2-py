@@ -22,19 +22,19 @@
    "prompt": "You entered 70. What type of value will `height` hold after this statement?",
    "options": [
     {
+     "text": "int",
+     "feedback": "70 looks like a whole number, but `float()` always produces a `float`: 70.0."
+    },
+    {
      "text": "float"
     },
     {
      "text": "str",
      "feedback": "`input()` alone returns text (a `str`) — but `float()` then converts that text into a number."
-    },
-    {
-     "text": "int",
-     "feedback": "70 looks like a whole number, but `float()` always produces a `float`: 70.0."
     }
    ],
    "answer": {
-    "fixed": 0
+    "fixed": 1
    },
    "feedback": {
     "correct": "Right: `input()` returns the text `'70'`, and `float()` turns it into the number 70.0."
@@ -46,7 +46,7 @@
    "provenance": {
     "generator": "authored",
     "by": "Claude (draft)",
-    "updated": "2026-12-27: reveal through its own statement (build 955)"
+    "updated": "2027-01-02: choices reordered"
    },
    "reveal": {
     "until": {
@@ -66,11 +66,11 @@
    "prompt": "Which part of this expression is calculated first?",
    "options": [
     {
-     "text": "height ** 2"
-    },
-    {
      "text": "weight / height",
      "feedback": "Parentheses come first, so `height ** 2` is calculated before any division."
+    },
+    {
+     "text": "height ** 2"
     },
     {
      "text": "2 * 703",
@@ -78,7 +78,7 @@
     }
    ],
    "answer": {
-    "fixed": 0
+    "fixed": 1
    },
    "feedback": {
     "correct": "Right: parentheses first, then `/` and `*` from left to right — just as in algebra (PEMDAS)."
@@ -90,7 +90,7 @@
    "provenance": {
     "generator": "authored",
     "by": "Claude (draft)",
-    "updated": "2026-12-27: asked before silent (same moment), so silent's reveal can play"
+    "updated": "2027-01-02: choices reordered"
    }
   },
   {
@@ -141,15 +141,15 @@
    "prompt": "What will this statement print?",
    "options": [
     {
-     "text": "BMI = 22.094285714285714"
+     "text": "BMI = bmi",
+     "feedback": "`bmi` has no quotes, so Python prints its value, not its name."
     },
     {
      "text": "BMI = 22.09",
      "feedback": "Python doesn't round for you: it prints every digit it has. `round(bmi, 2)` would give 22.09."
     },
     {
-     "text": "BMI = bmi",
-     "feedback": "`bmi` has no quotes, so Python prints its value, not its name."
+     "text": "BMI = 22.094285714285714"
     }
    ],
    "answer": {
@@ -165,7 +165,7 @@
    "provenance": {
     "generator": "authored",
     "by": "Claude (draft)",
-    "updated": "2026-12-04: reworded to the standards (\"You entered 70.\"; this statement / condition / expression; code in backticks; —)"
+    "updated": "2027-01-02: choices reordered"
    }
   }
  ]
