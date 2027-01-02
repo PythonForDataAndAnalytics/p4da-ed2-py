@@ -22,19 +22,19 @@
    "prompt": "You entered e. If you had typed E (capital) instead, what rate would this customer get?",
    "options": [
     {
-     "text": "3.5"
-    },
-    {
      "text": "3.0",
      "feedback": "That's an existing customer's rate for 500. But `'E' == 'e'` is False -- string comparison is exact, so the outer `else` runs."
     },
     {
      "text": "3.25",
      "feedback": "3.25 is for existing customers investing 1000 or more. And `'E' == 'e'` is False, so this customer isn't treated as existing at all."
+    },
+    {
+     "text": "3.5"
     }
    ],
    "answer": {
-    "fixed": 0
+    "fixed": 2
    },
    "feedback": {
     "correct": "Right: `'E' == 'e'` is False -- uppercase and lowercase are different characters -- so the outer `else` gives the new-customer rate, 3.5."
@@ -46,7 +46,7 @@
    "provenance": {
     "generator": "authored",
     "by": "Claude (draft)",
-    "updated": "2026-12-28: asked at the decision's ? (step 23), no reveal — a hypothetical (Dan)"
+    "updated": "2027-01-02: choices reordered"
    },
    "ask": {
     "step": 23,

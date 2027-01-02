@@ -81,15 +81,15 @@
    "prompt": "`invest` is 500.0 and `interestRate` is 3.0. What will `endBalance` be after this statement?",
    "options": [
     {
+     "text": "500.0",
+     "feedback": "`interestRate/100` is 0.03, so `invest` is multiplied by 1.03 — the balance grows by 3%."
+    },
+    {
      "text": "515.0"
     },
     {
      "text": "516.25",
      "feedback": "That's the 3.25% rate, for investments of 1000 or more — the `else` block set `interestRate` to 3.0."
-    },
-    {
-     "text": "500.0",
-     "feedback": "`interestRate/100` is 0.03, so `invest` is multiplied by 1.03 — the balance grows by 3%."
     }
    ],
    "answer": {
@@ -106,7 +106,7 @@
    "provenance": {
     "generator": "authored",
     "by": "Claude (draft)",
-    "updated": "2026-12-25: copied unchanged from edition 1 (chapter 3 banks, edition 2)"
+    "updated": "2027-01-02: choices reordered"
    }
   }
  ]
