@@ -22,19 +22,19 @@
    "prompt": "`getSalesInfo()` has no parameters. Where will its `count` get its value?",
    "options": [
     {
-     "text": "From the user, at input()"
-    },
-    {
      "text": "From an argument in the call",
      "feedback": "The call `getSalesInfo()` sends nothing: its parentheses are empty. The function asks the user itself."
     },
     {
      "text": "From the program's count",
      "feedback": "The program's `count` doesn't exist yet: line 22 assigns it after the function returns."
+    },
+    {
+     "text": "From the user, at input()"
     }
    ],
    "answer": {
-    "fixed": 0
+    "fixed": 2
    },
    "feedback": {
     "correct": "Right: no parameters, so nothing comes in. The function gets its data from the user, then returns it."
@@ -46,7 +46,7 @@
    "provenance": {
     "generator": "authored",
     "by": "Claude (draft)",
-    "updated": "2026-12-27: Dan's review (Q1 reveal through line 5's input; Q2 on the three functions' IPO roles)"
+    "updated": "2027-01-01: chapter 5 review"
    },
    "reveal": {
     "until": {
@@ -64,11 +64,11 @@
    "prompt": "Lines 22–24 call the program's input, processing and output functions. How does the processing function, `calcTotal`, get its data and send its results?",
    "options": [
     {
-     "text": "Parameters in, return out"
-    },
-    {
      "text": "input() in, return out",
      "feedback": "That's `getSalesInfo`, the input step: it asks the user, then returns what it got. `calcTotal` receives its data as arguments in the call."
+    },
+    {
+     "text": "Parameters in, return out"
     },
     {
      "text": "Parameters in, print() out",
@@ -76,7 +76,7 @@
     }
    ],
    "answer": {
-    "fixed": 0
+    "fixed": 1
    },
    "reveal": {
     "until": {
@@ -95,7 +95,7 @@
    "provenance": {
     "generator": "authored",
     "by": "Claude (draft)",
-    "updated": "2026-12-27: Dan's review (Q1 reveal through line 5's input; Q2 on the three functions' IPO roles)"
+    "updated": "2027-01-01: chapter 5 review"
    }
   }
  ]
