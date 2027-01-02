@@ -19,14 +19,20 @@
    "before": {
     "line": 24
    },
+   "reveal": {
+    "until": {
+     "step": 65,
+     "line": 24
+    }
+   },
    "prompt": "Line 24 passes `pretax` and `tax` to `displaySales`. Where do their values come from?",
    "options": [
     {
-     "text": "calcTotal's return, received in line 21"
-    },
-    {
      "text": "The user's input on lines 17–18",
      "feedback": "The inputs start the chain, but `calcTotal` turns them into these results: line 21 receives what it returns."
+    },
+    {
+     "text": "calcTotal's return, received in line 21"
     },
     {
      "text": "displaySales calculates them",
@@ -34,7 +40,7 @@
     }
    ],
    "answer": {
-    "fixed": 0
+    "fixed": 1
    },
    "feedback": {
     "correct": "Right: `calcTotal`'s results become `displaySales`'s inputs. The parameters have the same names as the program's variables, but they're the function's own — Names shows them in a separate scope."
@@ -46,7 +52,7 @@
    "provenance": {
     "generator": "authored",
     "by": "Claude (draft)",
-    "updated": "2026-12-27: Dan's review (the hand-off between the functions; None asked at the return)"
+    "updated": "2027-01-01: chapter 5 review"
    }
   },
   {
@@ -58,19 +64,19 @@
    "prompt": "What will this `return` send back to line 24?",
    "options": [
     {
-     "text": "None"
-    },
-    {
      "text": "The three lines it printed",
      "feedback": "Printing shows the lines in the console; it doesn't send them back to the caller."
     },
     {
      "text": "107.5, the total",
      "feedback": "The function prints the total but doesn't return it: this `return` has no value."
+    },
+    {
+     "text": "None"
     }
    ],
    "answer": {
-    "fixed": 0
+    "fixed": 2
    },
    "feedback": {
     "correct": "Right: `print()` displays, and a bare `return`, like no `return` at all, sends back `None`. Nothing uses the result here, so that's fine."
@@ -82,7 +88,7 @@
    "provenance": {
     "generator": "authored",
     "by": "Claude (draft)",
-    "updated": "2026-12-27: Dan's review (the hand-off between the functions; None asked at the return)"
+    "updated": "2027-01-01: chapter 5 review"
    }
   }
  ]
